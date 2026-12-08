@@ -1,0 +1,64 @@
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 36rem;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  vertical-align: top;
+}
+
+.table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-elevated);
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table tbody th a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.table tbody th a:hover {
+  color: var(--accent);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.before {
+  font-family: var(--font-mono);
+  color: var(--before);
+}
+
+.after {
+  font-family: var(--font-mono);
+  color: var(--after);
+}
+
+.improvement {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
