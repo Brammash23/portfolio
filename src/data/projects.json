@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "slug": "postgresql-query-analyzer",
+      "title": "PostgreSQL Query Analyzer",
+      "purpose": "Analyze PostgreSQL EXPLAIN ANALYZE output: structured plan parsing and rule-based detection of optimization opportunities.",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "EXPLAIN ANALYZE"],
+      "status": "completed",
+      "completedItems": [
+        "Structured execution-plan parsing",
+        "Sequential scan and index scan detection",
+        "Join and sort analysis",
+        "Rule engine for optimization opportunities",
+        "HTML/JSON analysis output"
+      ],
+      "plannedItems": [],
+      "designDecisions": [
+        "Parse plans into structured nodes before applying rules",
+        "Keep rule checks explicit and inspectable rather than opaque scores",
+        "Support both HTML and JSON output for humans and tooling"
+      ],
+      "repoUrl": "https://github.com/Brammash23/postgresql-query-analyzer"
+    },
+    {
+      "slug": "lan-inventory-synchronization",
+      "title": "LAN Inventory Synchronization",
+      "purpose": "Hub-and-client inventory synchronization over a local network using ASP.NET Core Minimal APIs and EF Core for centralized consistency.",
+      "stack": ["C#", "ASP.NET Core Minimal APIs", "Entity Framework Core"],
+      "status": "in-progress",
+      "completedItems": [
+        "Hub-and-client architecture over LAN",
+        "Centralized inventory synchronization endpoints",
+        "Consistency between connected systems"
+      ],
+      "plannedItems": [],
+      "designDecisions": [
+        "Centralize inventory authority on the hub",
+        "Use Minimal APIs for a thin LAN sync surface",
+        "Keep consistency goals explicit between connected clients"
+      ],
+      "repoUrl": null,
+      "caseStudySlug": "aspnet-lan-inventory-sync"
+    },
+    {
+      "slug": "abacux-desktop-sync",
+      "title": "Abacux Desktop Synchronization Architecture",
+      "purpose": "Database-driven outbox + per-machine cursor design keeping Abacux web ERP and desktop apps consistent across modules.",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "SQL functions"],
+      "status": "professional-work",
+      "completedItems": [
+        "Module-aware change logging via SQL functions",
+        "Outbox / module change log as monotonic sync positions",
+        "Per-machine cursors with ack-driven advancement",
+        "Initial snapshot on machine authentication",
+        "Idempotent apply on the client"
+      ],
+      "plannedItems": [],
+      "designDecisions": [
+        "At-least-once delivery with acknowledgement-driven cursor advancement",
+        "Separate request-fingerprint idempotency from change-feed cursors",
+        "Per-machine progress with background snapshot creation on auth"
+      ],
+      "repoUrl": null,
+      "caseStudySlug": "outbox-cursor-sync",
+      "professionalLabel": "Professional work"
+    }
+  ]
+}

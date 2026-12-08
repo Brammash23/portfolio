@@ -1,0 +1,76 @@
+.hero {
+  position: relative;
+  padding-block: var(--space-8) var(--space-6);
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: -20% auto auto 10%;
+  width: min(36rem, 80vw);
+  height: 18rem;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  pointer-events: none;
+}
+
+.status {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.targets {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.name {
+  position: relative;
+  font-size: var(--text-4xl);
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.title {
+  position: relative;
+  margin-top: var(--space-3);
+  color: var(--accent);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.skills {
+  position: relative;
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  max-width: 46rem;
+}
+
+.summary {
+  position: relative;
+  margin-top: var(--space-5);
+  max-width: 38rem;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

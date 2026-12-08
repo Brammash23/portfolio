@@ -1,0 +1,250 @@
+{
+  "items": [
+    {
+      "slug": "laravel-api-performance",
+      "title": "Laravel API performance: N+1 to JOINs",
+      "priority": 1,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "Abacux ERP party listing API (~1,000 records)",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "SQL"],
+      "headlineResult": "~40 s → under 1 s (>97% faster, self-reported)",
+      "teaser": "Removed N+1 queries and PHP-side loops; pushed joins and concatenation into SQL.",
+      "relatedAchievementIds": ["erp-api"],
+      "sections": {
+        "problem": "The party listing endpoint returned ~1,000 records in roughly 40 seconds, blocking everyday ERP workflows.",
+        "businessContext": "Party master data is central to accounting, inventory, and CRM screens. Slow listing APIs stall sales and accounting users across client companies.",
+        "previousImplementation": "Eloquent-driven loading with additional PHP loops for related fields and string concatenation after fetch—classic N+1 and app-side processing.",
+        "investigation": "Inspected query logs and timing; identified repeated related queries and post-fetch loops. TODO: note exact tooling used (e.g. Debugbar, EXPLAIN) if different.",
+        "architectureNotes": "Prefer set-based SQL: JOINs for related data, database-side concatenation, and a single round-trip shaped for the response.",
+        "decisions": [
+          {
+            "decision": "Replace N+1 Eloquent access with explicit JOINs and DB-side formatting.",
+            "alternativesRejected": [
+              "Caching the slow response without fixing the query shape",
+              "Eager loading alone without restructuring concatenation work"
+            ]
+          }
+        ],
+        "databaseConsiderations": "Illustrative pattern only—no real table names:\n\nSELECT p.id, p.name, string_agg(t.label, ', ') AS tags\nFROM parties p\nLEFT JOIN party_tags pt ON pt.party_id = p.id\nLEFT JOIN tags t ON t.id = pt.tag_id\nGROUP BY p.id, p.name;",
+        "outcome": {
+          "text": "Party listing dropped from ~40 s to under 1 s on Abacux production/staging data, as reported by the author.",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "Heavier SQL can be harder to evolve; response shape is coupled to query structure. Watch for missing indexes after JOIN changes.",
+        "lessonsLearned": "Measure first, then move set operations into the database when the app is looping over rows the DB already has."
+      },
+      "diagram": "n1",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "crm-sync-optimization",
+      "title": "CRM and mobile data sync optimization",
+      "priority": 2,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "Phonebook, call-log, and CRM sync for ~10 client companies / ~150 users",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "MySQL", "Redis"],
+      "headlineResult": "Sync ~5–10 s → ~800 ms; app init ~3 s → ~700 ms (self-reported)",
+      "teaser": "Batch lookups, query restructuring, N+1 elimination, and caching for mobile CRM sync.",
+      "relatedAchievementIds": ["crm-sync", "app-init", "crm-init"],
+      "sections": {
+        "problem": "Mobile CRM sync and app initialization were too slow for field users across ~10 client companies.",
+        "businessContext": "Sales and support teams rely on phonebook, call-log, and CRM data on mobile. Multi-second syncs break adoption.",
+        "previousImplementation": "Per-row lookups and chatty queries during sync and initialization paths.",
+        "investigation": "Profiled sync endpoints and initialization queries; found N+1 patterns and repeated lookups. TODO: expand with exact profiling steps if needed.",
+        "architectureNotes": "Batch related lookups, restructure queries, eliminate N+1 access, and apply request-level caching where safe.",
+        "decisions": [
+          {
+            "decision": "Batch database lookups and cache stable request-scoped data.",
+            "alternativesRejected": ["Unconditional full-dataset refresh on every open"]
+          }
+        ],
+        "databaseConsiderations": "Prefer IN-list / JOIN batch fetches over per-id queries. Index foreign keys used by sync filters.",
+        "outcome": {
+          "text": "Sync execution ~5–10 s → ~800 ms; application initialization ~3 s → ~700 ms; CRM initialization ~600 ms after optimization (self-reported). No confirmed before value for CRM initialization alone.",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "Caching must respect tenant/user boundaries. Over-batching can create large IN lists—monitor plan quality.",
+        "lessonsLearned": "Mobile sync wins often come from fewer round-trips, not cleverer serialization alone."
+      },
+      "diagram": "crm",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "large-scale-desktop-export",
+      "title": "Large-scale desktop export and S3 sync",
+      "priority": 3,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "~12 lakh (1.2 million) records for Abacux desktop export/sync",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "CSV", "gzip", "AWS S3"],
+      "headlineResult": "End-to-end ~6–10 min → ~7 s; ~800 KB compressed payload (self-reported)",
+      "teaser": "CSV + gzip + S3 pipeline for million-row desktop sync payloads.",
+      "relatedAchievementIds": ["large-export"],
+      "sections": {
+        "problem": "Exporting ~12 lakh records for desktop sync took minutes, blocking practical synchronization.",
+        "businessContext": "Desktop POS/ERP clients need bulk data efficiently. Slow exports stall onboarding and recovery.",
+        "previousImplementation": "Heavier per-row processing and uncompressed or poorly streamed transfer paths.",
+        "investigation": "Measured end-to-end duration and inspected export generation cost. TODO: split processing vs transfer timings if separate instrumentation is added later.",
+        "architectureNotes": "Generate CSV, compress with gzip, transfer via Amazon S3; target a small compressed payload (~800 KB reported).",
+        "decisions": [
+          {
+            "decision": "Use CSV + gzip + S3 rather than chatty row-by-row API pulls for bulk bootstrap.",
+            "alternativesRejected": ["Uncompressed full JSON dumps over the API"]
+          }
+        ],
+        "databaseConsiderations": "Stream query results where possible; avoid loading the full working set into PHP memory.",
+        "outcome": {
+          "text": "End-to-end path (processing through transfer) improved from ~6–10 minutes to ~7 seconds with an ~800 KB compressed payload, as reported by the author.",
+          "selfReported": true,
+          "exportVsTransferNote": "The published figure is end-to-end (not processing-only). Separate processing vs transfer timings are not published as distinct verified splits."
+        },
+        "tradeoffsFailureModes": "S3 and network variability affect transfer; regenerating large CSVs must be idempotent and observable. Treat the metric as self-reported until external verification artifacts are attached.",
+        "lessonsLearned": "For bulk desktop bootstrap, payload shape and compression often dominate latency more than micro-optimizing serializers."
+      },
+      "diagram": "export-pipeline",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "outbox-cursor-sync",
+      "title": "Outbox + per-machine cursor synchronization",
+      "priority": 4,
+      "featured": true,
+      "role": "Junior Backend Software Developer",
+      "scope": "Abacux web ERP ↔ desktop consistency across modules",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "SQL functions"],
+      "headlineResult": "Incremental, ack-driven, at-least-once sync with per-machine cursors and initial snapshots",
+      "teaser": "SQL change log + outbox positions + per-machine cursors; cursor advances only on acknowledgement.",
+      "relatedAchievementIds": [],
+      "sections": {
+        "problem": "Web ERP and desktop apps drifted when sync pulled too much data or lost progress across modules and machines.",
+        "businessContext": "Accounting, inventory, and related modules must stay consistent between Abacux web and desktop clients without full-dataset retransfers.",
+        "previousImplementation": "Broader refreshes and weaker progress tracking made retries expensive and recovery unclear.",
+        "investigation": "Mapped failure modes: crashes before ack, lost acks, and new-machine onboarding. Designed around monotonic log positions and explicit acknowledgement.",
+        "architectureNotes": "Flow: Web ERP → SQL functions → module change log → desktop pull → desktop processing → acknowledgement → machine cursor update. Delivery is at-least-once; cursor advances only on ack. Client applies changes idempotently. New machines receive an initial snapshot (created by a background job on authentication) and start their own cursor.",
+        "decisions": [
+          {
+            "decision": "Use DB-level module-aware change logging with per-machine cursors and ack-driven advancement.",
+            "alternativesRejected": [
+              "Exactly-once delivery claims (not promised)",
+              "Single global cursor for all machines",
+              "Full dataset pull on every reconnect"
+            ]
+          }
+        ],
+        "databaseConsiderations": "Illustrative:\n-- change log row\n-- (log_id, module, payload, created_at)\n-- machine_cursor (machine_id, module, last_acked_log_id)\nSELECT * FROM module_change_log\nWHERE module = $1 AND log_id > $2\nORDER BY log_id\nLIMIT $3;",
+        "outcome": {
+          "text": "Incremental multi-module sync with machine-specific progress, reduced transfer, and clearer retry/recovery. At-least-once delivery with idempotent apply on the client.",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "(a) Client crashes before ack → cursor unchanged → same changes returned on next pull. (b) Ack lost in transit → duplicate delivery → client must apply idempotently. (c) New machine → own cursor after initial snapshot from background job on auth.",
+        "lessonsLearned": "Separate change-feed progress (cursors) from request idempotency (fingerprints). Make delivery semantics explicit to interviewers and operators."
+      },
+      "diagram": "outbox-cursor",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "request-fingerprinting-idempotency",
+      "title": "Request fingerprinting and idempotency",
+      "priority": 5,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "Duplicate prevention for retried identical logical requests (client and server)",
+      "stack": ["PHP", "Laravel", "PostgreSQL"],
+      "headlineResult": "Fingerprint + hash-key duplicate detection so identical logical retries are not processed twice",
+      "teaser": "Request fingerprints solve duplicate requests; sync cursors solve change-feed progress—different problems.",
+      "relatedAchievementIds": [],
+      "sections": {
+        "problem": "Network retries and client re-submits could execute the same logical write more than once.",
+        "businessContext": "Accounting and inventory mutations must not double-apply when users or clients retry.",
+        "previousImplementation": "Insufficient duplicate detection across retried identical logical requests.",
+        "investigation": "Identified retry paths where the same business intent could hit the server twice.",
+        "architectureNotes": "Client- and server-side idempotency via request fingerprinting and hash-key generation. This is separate from outbox/cursor sync progress.",
+        "decisions": [
+          {
+            "decision": "Detect duplicates with request fingerprints / hash keys rather than overloading sync cursors.",
+            "alternativesRejected": ["Using sync cursors as a stand-in for request idempotency"]
+          }
+        ],
+        "databaseConsiderations": "Store fingerprint/hash with request outcome; reject or short-circuit repeats. Illustrative only—no proprietary schema published.",
+        "outcome": {
+          "text": "Retried identical logical requests are detected and not processed twice (author-implemented fingerprint/hash-key flow).",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "Fingerprint scope must match business identity (too coarse blocks legitimate variants; too fine misses duplicates). TTL/retention of fingerprint records needs an operational policy.",
+        "lessonsLearned": "Name the problem correctly: duplicate requests ≠ change-feed replay."
+      },
+      "diagram": "idempotency",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "inventory-concurrency-locking",
+      "title": "Inventory concurrency and row-level locking",
+      "priority": 6,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "Concurrent inventory and accounting updates in Abacux (Laravel)",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "transactions", "row locks"],
+      "headlineResult": "Transactions + product/row-level locks to prevent race conditions on concurrent updates",
+      "teaser": "What locking protects—and what it does not—in inventory mutations.",
+      "relatedAchievementIds": [],
+      "sections": {
+        "problem": "Concurrent inventory and accounting updates risked lost updates and inconsistent stock.",
+        "businessContext": "POS and ERP users mutate shared product quantities and related accounting records under contention.",
+        "previousImplementation": "Critical paths without sufficient transactional boundaries or row protection.",
+        "investigation": "Reproduced race conditions on concurrent stock mutations; added transactions and product-level / row-level locks.",
+        "architectureNotes": "Use DB transactions for critical operations; apply product-level and row-level locking for contested inventory rows. Laravel-era technique—not attributed to the .NET LAN sync system.",
+        "decisions": [
+          {
+            "decision": "Serialize contested product updates with row/product locks inside transactions.",
+            "alternativesRejected": ["Application-only in-memory locks across web workers"]
+          }
+        ],
+        "databaseConsiderations": "Illustrative: BEGIN; SELECT … FOR UPDATE; update quantity; COMMIT. Index lock keys. Keep lock duration short.",
+        "outcome": {
+          "text": "Race-condition protection for concurrent inventory/accounting updates under Laravel/PostgreSQL (qualitative; no invented timing metrics).",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "Locks increase wait time under hot keys; deadlocks need retry policy. Locking does not replace idempotency for retried writes.",
+        "lessonsLearned": "Be explicit about what locks protect (lost updates on a row) versus what they do not (duplicate requests, sync delivery)."
+      },
+      "diagram": "inventory-lock",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    },
+    {
+      "slug": "aspnet-lan-inventory-sync",
+      "title": "ASP.NET Core LAN inventory synchronization",
+      "priority": 7,
+      "featured": false,
+      "role": "Junior Backend Software Developer",
+      "scope": "Hub-and-client inventory sync over local LAN",
+      "stack": ["C#", ".NET Core", "ASP.NET Core Minimal APIs", "Entity Framework Core"],
+      "headlineResult": "Professional implementation of hub-and-client inventory consistency over LAN (qualitative—no invented metrics)",
+      "teaser": "Centralized inventory hub with Minimal APIs keeping connected clients consistent on the local network.",
+      "relatedAchievementIds": [],
+      "sections": {
+        "problem": "Multiple systems on a local network needed a consistent inventory view without a heavy cloud round-trip for every mutation.",
+        "businessContext": "POS and related clients on LAN require centralized inventory authority and reliable local synchronization.",
+        "previousImplementation": "TODO: prior approach details if a distinct legacy path existed.",
+        "investigation": "Designed hub-and-client topology with ASP.NET Core Minimal APIs and EF Core data access.",
+        "architectureNotes": "Hub exposes Minimal API endpoints; clients sync inventory over LAN; hub remains the consistency authority. Do not attribute Laravel outbox/lock/fingerprint designs to this system unless separately implemented here.",
+        "decisions": [
+          {
+            "decision": "Centralize inventory on a LAN hub with a thin Minimal API surface.",
+            "alternativesRejected": ["Peer-to-peer inventory writes without a hub"]
+          }
+        ],
+        "databaseConsiderations": "EF Core-mapped inventory entities; keep sync contracts explicit. Proprietary schemas omitted.",
+        "outcome": {
+          "text": "Hub-and-client LAN inventory synchronization implemented professionally in C#/.NET Core. No quantitative before/after metrics are claimed.",
+          "selfReported": true
+        },
+        "tradeoffsFailureModes": "LAN partitions and hub downtime need clear client behavior. Avoid overstating delivery guarantees without measured evidence.",
+        "lessonsLearned": "Engineering fundamentals (consistency, clear authority, thin sync APIs) transfer from Laravel work into .NET Core without erasing either stack."
+      },
+      "diagram": "lan-hub",
+      "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+    }
+  ]
+}

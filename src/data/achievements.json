@@ -1,0 +1,95 @@
+{
+  "scaleChips": [
+    "12 lakh records",
+    "~1,000-record optimized API",
+    "~10 client companies",
+    "~150 users",
+    "~800 KB compressed payload"
+  ],
+  "items": [
+    {
+      "id": "erp-api",
+      "slug": "erp-api-optimization",
+      "title": "ERP API optimization",
+      "before": {
+        "value": 40,
+        "unit": "s",
+        "display": "~40 s"
+      },
+      "after": {
+        "value": 1,
+        "unit": "s",
+        "display": "< 1 s",
+        "under": true
+      },
+      "caseStudySlug": "laravel-api-performance",
+      "scaleTags": ["~1,000 records"]
+    },
+    {
+      "id": "crm-sync",
+      "slug": "crm-synchronization",
+      "title": "CRM synchronization",
+      "before": {
+        "value": 5,
+        "unit": "s",
+        "display": "~5–10 s",
+        "range": { "min": 5, "max": 10 }
+      },
+      "after": {
+        "value": 800,
+        "unit": "ms",
+        "display": "~800 ms"
+      },
+      "caseStudySlug": "crm-sync-optimization",
+      "scaleTags": ["~10 client companies", "~150 users"]
+    },
+    {
+      "id": "app-init",
+      "slug": "app-initialization",
+      "title": "App initialization",
+      "before": {
+        "value": 3,
+        "unit": "s",
+        "display": "~3 s"
+      },
+      "after": {
+        "value": 700,
+        "unit": "ms",
+        "display": "~700 ms"
+      },
+      "caseStudySlug": "crm-sync-optimization"
+    },
+    {
+      "id": "large-export",
+      "slug": "large-data-export",
+      "title": "Large data export / sync",
+      "before": {
+        "value": 6,
+        "unit": "min",
+        "display": "~6–10 min",
+        "range": { "min": 6, "max": 10 }
+      },
+      "after": {
+        "value": 7,
+        "unit": "s",
+        "display": "~7 s"
+      },
+      "caseStudySlug": "large-scale-desktop-export",
+      "scaleTags": ["12 lakh records", "~800 KB compressed payload"],
+      "notes": "End-to-end measurement (processing through transfer), as reported by the author. Retain implementation evidence before treating as a verified external benchmark."
+    },
+    {
+      "id": "crm-init",
+      "slug": "crm-initialization",
+      "title": "CRM initialization",
+      "before": null,
+      "after": {
+        "value": 600,
+        "unit": "ms",
+        "display": "~600 ms"
+      },
+      "caseStudySlug": "crm-sync-optimization",
+      "notes": "After value only; no confirmed before measurement for this step."
+    }
+  ]
+}

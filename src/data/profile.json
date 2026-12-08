@@ -1,0 +1,36 @@
+{
+  "name": "Brammash Muthuramalingam",
+  "title": "Junior Backend Developer",
+  "headlineSkills": "PHP · Laravel · C# · .NET Core · PostgreSQL · API Performance · Data Synchronization",
+  "location": {
+    "city": "TODO",
+    "country": "India"
+  },
+  "openTo": {
+    "status": true,
+    "label": "Open to opportunities",
+    "targets": ["Remote", "Hybrid", "Relocation"]
+  },
+  "summary": "Backend developer building ERP, sync, and SQL-driven systems—now shipping POS and inventory features in C#/.NET Core.",
+  "summaryLong": "Junior Backend Software Developer with production experience in ERP systems, REST APIs, accounting and inventory workflows, CRM functionality, desktop–web synchronization, and database-driven architectures. SQL-first approach to performance, concurrency control, idempotency, and data consistency. Started in PHP/Laravel on Abacux ERP and POS; currently building POS billing, invoicing, delivery-challan, and inventory features in C#/.NET Core, including LAN-based inventory sync via ASP.NET Core Minimal APIs.",
+  "strongestArea": "Backend engineering and database optimization",
+  "currentlyBuilding": {
+    "title": "C# / .NET Core — POS, inventory, and LAN sync",
+    "description": "Building POS billing and business logic, invoice management, delivery challans, and inventory features in C#/.NET Core, plus hub-and-client inventory synchronization over local LAN through ASP.NET Core Minimal APIs.",
+    "stack": ["C#", ".NET Core", "ASP.NET Core Minimal APIs", "Entity Framework Core"]
+  },
+  "links": {
+    "github": "https://github.com/Brammash23",
+    "email": "brammashm2004@gmail.com",
+    "linkedin": "https://linkedin.com/in/brammash-m/",
+    "resumePdf": "TODO"
+  },
+  "seo": {
+    "defaultTitle": "Brammash Muthuramalingam — Junior Backend Developer",
+    "defaultDescription": "Junior Backend Developer specializing in PHP/Laravel, C#/.NET Core, PostgreSQL, API performance, and data synchronization.",
+    "siteUrl": "TODO",
+    "ogImage": "/og-image.png"
+  },
+  "selfReportedFootnote": "Project-specific, self-reported results measured on Abacux production/staging data, as reported by the author—not independent benchmarks.",
+  "codeDisclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+}

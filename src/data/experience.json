@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "id": "elroi",
+      "order": 1,
+      "isCurrent": true,
+      "title": "Junior Backend Software Developer",
+      "company": "Elroi Software Solutions",
+      "startDate": "2025-04",
+      "endDate": null,
+      "location": "India",
+      "stack": [
+        "PHP",
+        "Laravel",
+        "C#",
+        ".NET Core",
+        "ASP.NET Core Minimal APIs",
+        "Entity Framework Core",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "AWS S3",
+        "REST APIs"
+      ],
+      "products": ["Abacux ERP (Web)", "Abacux POS (Desktop)"],
+      "summary": "Joined as a Junior PHP Developer and grew into broader backend ownership across Abacux ERP and Abacux POS: APIs, SQL performance, business logic, desktop–web synchronization, concurrency control, and idempotent request handling. Currently implementing POS, invoicing, delivery-challan, and inventory features in C#/.NET Core, including LAN inventory sync via Minimal APIs.",
+      "achievements": [
+        {
+          "id": "a-erp-api",
+          "headline": "Party listing API: ~40s → under 1s",
+          "problem": "Party listing (~1,000 records) took ~40 seconds under production-like load.",
+          "action": "Found N+1 queries and PHP-side loops; replaced app-side processing with SQL JOINs and DB-side concatenation.",
+          "result": "Response time dropped to under 1 second (self-reported on Abacux data).",
+          "caseStudySlug": "laravel-api-performance"
+        },
+        {
+          "id": "a-crm-sync",
+          "headline": "CRM / mobile sync: ~5–10s → ~800ms",
+          "problem": "Phonebook, call-log, and CRM sync for ~10 client companies / ~150 users was slow to execute and initialize.",
+          "action": "Batch lookups, query restructuring, N+1 elimination, and caching.",
+          "result": "Sync execution ~5–10s → ~800ms; app initialization ~3s → ~700ms; CRM initialization ~600ms after (self-reported).",
+          "caseStudySlug": "crm-sync-optimization"
+        },
+        {
+          "id": "a-export",
+          "headline": "12-lakh-record export: ~6–10 min → ~7s",
+          "problem": "Desktop export of ~12 lakh (1.2 million) records was too slow for practical sync.",
+          "action": "CSV generation, gzip compression, Amazon S3 transfer; ~800 KB compressed payload.",
+          "result": "End-to-end path ~6–10 min → ~7s (self-reported; processing through transfer).",
+          "caseStudySlug": "large-scale-desktop-export"
+        },
+        {
+          "id": "a-outbox",
+          "headline": "Outbox + per-machine cursor sync",
+          "problem": "Web ERP and desktop apps needed consistent, incremental sync across modules without full dataset pulls.",
+          "action": "SQL functions for module-aware change logging; outbox/change log IDs as monotonic positions; per-machine cursors; ack-driven advancement; initial snapshot on machine auth.",
+          "result": "Incremental multi-module sync with machine-specific progress, less transfer, and clearer retry/recovery (at-least-once with idempotent apply).",
+          "caseStudySlug": "outbox-cursor-sync"
+        },
+        {
+          "id": "a-idempotency",
+          "headline": "Request fingerprinting and idempotency",
+          "problem": "Retried identical logical requests could double-process critical operations.",
+          "action": "Server- and client-aware duplicate detection via request fingerprints and hash-key generation.",
+          "result": "Duplicate logical requests are detected and not processed twice; separate from sync-cursor progress tracking.",
+          "caseStudySlug": "request-fingerprinting-idempotency"
+        },
+        {
+          "id": "a-concurrency",
+          "headline": "Inventory concurrency and transactions",
+          "problem": "Concurrent accounting/inventory updates risked race conditions and lost updates.",
+          "action": "DB transactions for critical paths; product-level and row-level locking in Laravel/PostgreSQL.",
+          "result": "Race-condition protection for concurrent inventory and accounting updates (Laravel-era techniques).",
+          "caseStudySlug": "inventory-concurrency-locking"
+        }
+      ],
+      "notes": "C#/.NET Core LAN inventory sync is current professional implementation work described qualitatively—no invented metrics. Laravel-era locking and fingerprinting are not attributed to the .NET system."
+    }
+  ]
+}

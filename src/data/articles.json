@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "title": "Replacing N+1 loops with SQL JOINs: a 40s to sub-second API",
+      "slug": "n1-to-sql-joins",
+      "category": "SQL Optimization",
+      "description": "How moving related-data assembly from PHP loops into JOINs collapsed a party listing from ~40s to under 1s.",
+      "publishedAt": "2025-10-01",
+      "tags": ["Laravel", "PostgreSQL", "N+1", "performance"],
+      "featured": true,
+      "content": "## The symptom\n\nA party listing API returning about 1,000 records took roughly 40 seconds. Users felt it on every ERP screen that needed the list.\n\n## What was wrong\n\nQuery logs showed repeated related fetches (N+1) and PHP loops that concatenated values after the fact. The database already had the rows; the application was doing set work one row at a time.\n\n## The change\n\nReplace chatty ORM access with explicit JOINs and database-side concatenation. Keep the response shape, change where the work runs.\n\n```sql\n-- Illustrative only — not production schema\nSELECT p.id, p.name, string_agg(t.label, ', ') AS tags\nFROM parties p\nLEFT JOIN party_tags pt ON pt.party_id = p.id\nLEFT JOIN tags t ON t.id = pt.tag_id\nGROUP BY p.id, p.name;\n```\n\n## Result\n\nSelf-reported on Abacux data: ~40 s → under 1 s. Not an independent benchmark.\n\n## Takeaway\n\nIf you are looping in the app over data the database can join, measure the queries before tuning serializers."
+    },
+    {
+      "title": "Outbox + per-machine cursors: incremental sync without re-sending everything",
+      "slug": "outbox-per-machine-cursors",
+      "category": "Backend Architecture",
+      "description": "At-least-once change-feed sync with module logs, per-machine cursors, ack-driven advancement, and initial snapshots.",
+      "publishedAt": "2025-10-08",
+      "tags": ["sync", "outbox", "cursors", "ERP"],
+      "featured": true,
+      "content": "## Goal\n\nKeep a web ERP and desktop clients consistent across modules without shipping the full dataset on every reconnect.\n\n## Design\n\n1. SQL functions write module-aware change log rows.\n2. Log IDs act as monotonic sync positions.\n3. Each machine stores its own cursor per module.\n4. Clients pull changes after their cursor.\n5. Cursor advances only after acknowledgement.\n\nNew machines authenticate, a background job builds an initial snapshot, and that machine’s cursor starts from its own position—not a shared global pointer.\n\n## Delivery semantics\n\nThis is **at-least-once** delivery. We do not claim exactly-once. Clients apply changes **idempotently** so duplicate delivery after a lost ack is safe.\n\n## Failure sketches\n\n- Crash before ack → cursor unchanged → same batch returns.\n- Ack lost → duplicate delivery → idempotent apply.\n- New machine → snapshot + own cursor.\n\nIllustrative code only; employer schemas are not published."
+    },
+    {
+      "title": "Idempotency vs. sync cursors: two different problems",
+      "slug": "idempotency-vs-sync-cursors",
+      "category": "System Design",
+      "description": "Request fingerprints stop duplicate writes. Cursors track change-feed progress. Do not conflate them.",
+      "publishedAt": "2025-10-15",
+      "tags": ["idempotency", "fingerprints", "sync"],
+      "featured": true,
+      "content": "## Two problems\n\n**Duplicate requests** happen when a client retries the same logical write. **Change-feed replay** happens when sync delivers the same log rows again (crash before ack, lost ack).\n\n## Fingerprints\n\nServer- and client-aware duplicate detection uses request fingerprints and hash-key generation so identical logical retries are not processed twice.\n\n## Cursors\n\nPer-machine cursors answer: “Which change-log positions has this machine acknowledged?” They are not a substitute for request idempotency.\n\n## Rule of thumb\n\n- Fingerprint → one business intent, one effect.\n- Cursor → progress through a stream of changes.\n\nMixing them hides failure modes in interviews and in production."
+    },
+    {
+      "title": "Row-level locking for inventory: what it protects and what it doesn’t",
+      "slug": "row-level-locking-inventory",
+      "category": "PostgreSQL",
+      "description": "Transactions and row/product locks prevent lost updates on contested stock—without replacing idempotency.",
+      "publishedAt": "2025-10-22",
+      "tags": ["locking", "transactions", "inventory", "Laravel"],
+      "featured": false,
+      "content": "## What locks protect\n\nUnder concurrent POS/ERP updates, two transactions can read the same quantity and both write a stale result. Row-level or product-level locks inside a transaction serialize the critical section.\n\n```sql\n-- Illustrative\nBEGIN;\nSELECT quantity FROM stock WHERE product_id = $1 FOR UPDATE;\n-- compute and update\nCOMMIT;\n```\n\n## What locks do not protect\n\n- Duplicate HTTP retries (need idempotency keys / fingerprints)\n- Sync delivery duplicates (need idempotent apply + cursors)\n- Business rules outside the locked rows\n\n## Scope note\n\nThese techniques were applied in the Laravel/PostgreSQL Abacux work. Do not assume the same locking design on the C# LAN hub unless implemented there separately."
+    },
+    {
+      "title": "Moving from Laravel to ASP.NET Core Minimal APIs: what carried over",
+      "slug": "laravel-to-aspnet-minimal-apis",
+      "category": "C# / .NET",
+      "description": "Consistency, thin sync APIs, and SQL-aware design transfer across stacks—without inventing .NET metrics.",
+      "publishedAt": "2025-11-01",
+      "tags": ["C#", ".NET Core", "Minimal APIs", "career"],
+      "featured": false,
+      "content": "## What transferred\n\n- Clear consistency authority (who owns inventory truth)\n- Thin sync surfaces instead of chatty round-trips\n- Respect for failure modes: retries, partial progress, onboarding\n- SQL-aware performance instincts (measure, then shape queries)\n\n## What did not transfer by default\n\nLaravel-era outbox details, request fingerprints, and row locks are **not** automatically present in the ASP.NET Core LAN inventory hub. Claim only what that system implements.\n\n## Current work\n\nPOS billing, invoicing, delivery challans, inventory, EF Core access, and hub-and-client LAN sync via Minimal APIs—described qualitatively, without invented timings.\n\n## Positioning\n\nPHP/Laravel depth is proof of production backend judgment. C#/.NET Core is where that judgment is applied next—not a rewrite of history."
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "groups": [
+    {
+      "id": "languages",
+      "label": "Languages",
+      "items": [
+        {
+          "name": "PHP",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance", "outbox-cursor-sync"]
+        },
+        {
+          "name": "C#",
+          "depth": "professional-growing",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        },
+        {
+          "name": "SQL",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance", "large-scale-desktop-export"]
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks & ORMs",
+      "items": [
+        {
+          "name": "Laravel",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance", "crm-sync-optimization"]
+        },
+        {
+          "name": ".NET Core / ASP.NET Core Minimal APIs",
+          "depth": "professional-growing",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        },
+        {
+          "name": "Eloquent",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance"]
+        },
+        {
+          "name": "Entity Framework Core",
+          "depth": "professional-growing",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "label": "Databases & SQL",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance", "outbox-cursor-sync"]
+        },
+        {
+          "name": "MySQL",
+          "depth": "production",
+          "caseStudySlugs": ["crm-sync-optimization"]
+        },
+        {
+          "name": "EXPLAIN ANALYZE / indexing / JOINs",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance"]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture patterns",
+      "items": [
+        {
+          "name": "Outbox + cursor sync",
+          "depth": "production",
+          "caseStudySlugs": ["outbox-cursor-sync"]
+        },
+        {
+          "name": "Idempotency (request fingerprints / hash keys)",
+          "depth": "production",
+          "caseStudySlugs": ["request-fingerprinting-idempotency"]
+        },
+        {
+          "name": "Row-level / product-level locking",
+          "depth": "production",
+          "caseStudySlugs": ["inventory-concurrency-locking"]
+        },
+        {
+          "name": "Hub-and-client LAN sync",
+          "depth": "professional-growing",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        },
+        {
+          "name": "REST APIs",
+          "depth": "production",
+          "caseStudySlugs": ["laravel-api-performance", "aspnet-lan-inventory-sync"]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "Infra & tools",
+      "items": [
+        {
+          "name": "AWS S3",
+          "depth": "production",
+          "caseStudySlugs": ["large-scale-desktop-export"]
+        },
+        {
+          "name": "Redis",
+          "depth": "production",
+          "caseStudySlugs": ["crm-sync-optimization"]
+        },
+        {
+          "name": "Docker",
+          "depth": "familiar",
+          "caseStudySlugs": []
+        },
+        {
+          "name": "Nginx / Linux",
+          "depth": "familiar",
+          "caseStudySlugs": []
+        },
+        {
+          "name": "Cloudflare",
+          "depth": "familiar",
+          "caseStudySlugs": []
+        },
+        {
+          "name": "Git / Postman / pgAdmin / Composer",
+          "depth": "production",
+          "caseStudySlugs": []
+        }
+      ]
+    }
+  ],
+  "askMeAbout": [
+    {
+      "question": "How did you take a ~1,000-row party listing from ~40s to under 1s?",
+      "caseStudySlug": "laravel-api-performance"
+    },
+    {
+      "question": "What happens if a desktop client crashes before acknowledging synced changes?",
+      "caseStudySlug": "outbox-cursor-sync"
+    },
+    {
+      "question": "How is at-least-once delivery safe when an ack is lost in transit?",
+      "caseStudySlug": "outbox-cursor-sync"
+    },
+    {
+      "question": "How do you onboard a new desktop machine without replaying every historical change?",
+      "caseStudySlug": "outbox-cursor-sync"
+    },
+    {
+      "question": "How do request fingerprints differ from sync cursors?",
+      "caseStudySlug": "request-fingerprinting-idempotency"
+    },
+    {
+      "question": "How do you avoid lost updates in concurrent inventory mutations?",
+      "caseStudySlug": "inventory-concurrency-locking"
+    },
+    {
+      "question": "How did you shrink a 12-lakh-record desktop export to ~7 seconds end-to-end?",
+      "caseStudySlug": "large-scale-desktop-export"
+    },
+    {
+      "question": "How does the ASP.NET Core LAN inventory hub keep clients consistent?",
+      "caseStudySlug": "aspnet-lan-inventory-sync"
+    }
+  ]
+}

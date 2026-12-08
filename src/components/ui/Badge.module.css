@@ -1,0 +1,36 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.neutral {
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+}
+
+.accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-subtle));
+}
+
+.success {
+  color: var(--after);
+  background: color-mix(in srgb, var(--after) 12%, transparent);
+  border-color: color-mix(in srgb, var(--after) 35%, var(--border-subtle));
+}
+
+.warning {
+  color: var(--before);
+  background: color-mix(in srgb, var(--before) 12%, transparent);
+  border-color: color-mix(in srgb, var(--before) 35%, var(--border-subtle));
+}
