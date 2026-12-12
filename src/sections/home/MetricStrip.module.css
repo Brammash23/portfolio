@@ -2,7 +2,9 @@
   padding-block: var(--space-6);
   border-top: 2px solid var(--border-ink);
   border-bottom: 2px solid var(--border-ink);
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  background:
+    radial-gradient(ellipse 50% 80% at 0% 50%, color-mix(in srgb, var(--gwen-pink) 12%, transparent), transparent 60%),
+    color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .header {

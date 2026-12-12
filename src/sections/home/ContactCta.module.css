@@ -4,9 +4,9 @@
   background:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--accent) 12%, var(--bg-surface)),
-      var(--bg-surface) 45%,
-      color-mix(in srgb, var(--magenta) 10%, var(--bg-surface))
+      color-mix(in srgb, var(--gwen-pink) 18%, var(--bg-surface)),
+      var(--bg-surface) 42%,
+      color-mix(in srgb, var(--gwen-lavender) 14%, var(--bg-surface))
     );
   padding: var(--space-6);
   margin-bottom: var(--space-7);

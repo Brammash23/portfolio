@@ -2,11 +2,10 @@ import { useEffect, useRef } from 'react'
 import styles from './SpiderVerseFX.module.css'
 
 /**
- * Site-wide Spider-Verse atmosphere: cursor-reactive halftone spotlight,
- * chromatic streaks, and a soft comic burst. Decorative only.
+ * Gwen / Spider-Verse atmosphere: watercolor washes, webs that track the
+ * cursor, floating inverted skyline, and comic print noise. Decorative only.
  */
 export function SpiderVerseFX() {
-  const rootRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef(0)
   const target = useRef({ x: 0.5, y: 0.3 })
   const current = useRef({ x: 0.5, y: 0.3 })
@@ -23,7 +22,6 @@ export function SpiderVerseFX() {
     }
 
     setVars(0.5, 0.3)
-
     if (reduce) return
 
     const onMove = (e: PointerEvent) => {
@@ -34,8 +32,8 @@ export function SpiderVerseFX() {
     }
 
     const tick = () => {
-      current.current.x += (target.current.x - current.current.x) * 0.08
-      current.current.y += (target.current.y - current.current.y) * 0.08
+      current.current.x += (target.current.x - current.current.x) * 0.07
+      current.current.y += (target.current.y - current.current.y) * 0.07
       setVars(current.current.x, current.current.y)
       rafRef.current = requestAnimationFrame(tick)
     }
@@ -50,11 +48,29 @@ export function SpiderVerseFX() {
   }, [])
 
   return (
-    <div ref={rootRef} className={styles.root} aria-hidden="true">
+    <div className={styles.root} aria-hidden="true">
+      <div className={styles.watercolor} />
       <div className={styles.halftone} />
+      <div className={styles.webCorner} data-corner="tl" />
+      <div className={styles.webCorner} data-corner="br" />
+      <svg className={styles.webCursor} viewBox="0 0 200 200">
+        <g className={styles.webSpokes}>
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 8) * Math.PI * 2
+            const x = 100 + Math.cos(a) * 95
+            const y = 100 + Math.sin(a) * 95
+            return (
+              <line key={i} x1="100" y1="100" x2={x} y2={y} />
+            )
+          })}
+        </g>
+        {[28, 48, 68, 88].map((r) => (
+          <circle key={r} cx="100" cy="100" r={r} className={styles.webRing} />
+        ))}
+      </svg>
       <div className={styles.spotlight} />
+      <div className={styles.invertedCity} />
       <div className={styles.streaks} />
-      <div className={styles.burst} />
       <div className={styles.vignette} />
     </div>
   )

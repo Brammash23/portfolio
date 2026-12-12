@@ -6,75 +6,153 @@
   overflow: hidden;
 }
 
+.watercolor {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 12%, color-mix(in srgb, var(--gwen-pink) 38%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 40% at 82% 18%, color-mix(in srgb, var(--gwen-lavender) 32%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 88%, color-mix(in srgb, var(--gwen-sky) 22%, transparent), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 70% 60%, color-mix(in srgb, var(--magenta) 18%, transparent), transparent 70%);
+  filter: blur(8px);
+  opacity: 0.9;
+  animation: sv-wash 14s ease-in-out infinite alternate;
+}
+
 .halftone {
   position: absolute;
   inset: -10%;
-  opacity: 0.22;
+  opacity: 0.28;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--text-primary) 55%, transparent) 1.1px,
-    transparent 1.35px
+    color-mix(in srgb, var(--gwen-pink) 55%, transparent) 1px,
+    transparent 1.3px
   );
-  background-size: 7px 7px;
+  background-size: 6px 6px;
   mix-blend-mode: soft-light;
-  animation: sv-halftone-drift 18s linear infinite;
+  animation: sv-halftone-drift 16s linear infinite;
+  mask-image: radial-gradient(ellipse 70% 60% at var(--sv-x) var(--sv-y), black, transparent 75%);
+}
+
+.webCorner {
+  position: absolute;
+  width: min(42vw, 28rem);
+  height: min(42vw, 28rem);
+  opacity: 0.55;
+  background:
+    radial-gradient(circle at 0 0, transparent 18%, color-mix(in srgb, var(--gwen-pink) 55%, transparent) 18.5%, transparent 19%),
+    repeating-conic-gradient(
+      from 0deg at 0 0,
+      transparent 0deg 12deg,
+      color-mix(in srgb, var(--border-ink) 28%, transparent) 12deg 12.6deg
+    );
+  mask-image: radial-gradient(circle at 0 0, black 10%, transparent 72%);
+}
+
+.webCorner[data-corner='tl'] {
+  top: 0;
+  left: 0;
+}
+
+.webCorner[data-corner='br'] {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+  opacity: 0.28;
+}
+
+.webCursor {
+  position: absolute;
+  width: min(28rem, 55vw);
+  height: min(28rem, 55vw);
+  left: var(--sv-x);
+  top: var(--sv-y);
+  transform: translate(-50%, -50%);
+  opacity: 0.38;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.webSpokes line,
+.webRing {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 70%, var(--gwen-pink));
+  stroke-width: 1.1;
+}
+
+.webRing {
+  stroke: color-mix(in srgb, var(--gwen-pink) 75%, white);
+  opacity: 0.75;
 }
 
 .spotlight {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    520px circle at var(--sv-x) var(--sv-y),
-    color-mix(in srgb, var(--accent) 16%, transparent),
-    color-mix(in srgb, var(--magenta) 8%, transparent) 28%,
-    transparent 58%
+    480px circle at var(--sv-x) var(--sv-y),
+    color-mix(in srgb, var(--gwen-pink) 22%, transparent),
+    color-mix(in srgb, var(--gwen-lavender) 14%, transparent) 32%,
+    transparent 60%
   );
-  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.invertedCity {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2%;
+  height: 28vh;
+  opacity: 0.34;
+  transform: scaleY(-1);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--gwen-lavender) 18%, transparent) 40%, transparent),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 18px,
+      color-mix(in srgb, var(--text-primary) 18%, transparent) 18px 20px,
+      transparent 20px 34px,
+      color-mix(in srgb, var(--gwen-pink) 22%, transparent) 34px 42px,
+      transparent 42px 58px,
+      color-mix(in srgb, var(--accent) 16%, transparent) 58px 64px,
+      transparent 64px 86px
+    );
+  mask-image: linear-gradient(to bottom, black 20%, transparent 95%);
+  filter: blur(0.4px);
+}
+
+.invertedCity::after {
+  content: '';
+  position: absolute;
+  inset: 35% 8% 0;
+  background:
+    radial-gradient(ellipse 8% 40% at 12% 100%, color-mix(in srgb, var(--bg-elevated) 90%, var(--gwen-pink)), transparent 70%),
+    radial-gradient(ellipse 6% 55% at 28% 100%, color-mix(in srgb, var(--bg-elevated) 90%, var(--accent)), transparent 70%),
+    radial-gradient(ellipse 10% 48% at 48% 100%, color-mix(in srgb, var(--bg-elevated) 90%, var(--gwen-lavender)), transparent 70%),
+    radial-gradient(ellipse 7% 62% at 68% 100%, color-mix(in srgb, var(--bg-elevated) 90%, var(--magenta)), transparent 70%),
+    radial-gradient(ellipse 9% 44% at 86% 100%, color-mix(in srgb, var(--bg-elevated) 90%, var(--gwen-sky)), transparent 70%);
 }
 
 .streaks {
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.4;
   background:
     linear-gradient(
-      105deg,
-      transparent 40%,
-      color-mix(in srgb, var(--magenta) 12%, transparent) 48%,
-      transparent 52%
+      112deg,
+      transparent 42%,
+      color-mix(in srgb, var(--magenta) 16%, transparent) 49%,
+      transparent 54%
     ),
     linear-gradient(
-      78deg,
-      transparent 55%,
-      color-mix(in srgb, var(--accent) 10%, transparent) 62%,
-      transparent 68%
+      72deg,
+      transparent 50%,
+      color-mix(in srgb, var(--accent) 12%, transparent) 58%,
+      transparent 66%
     );
-  background-size: 220% 100%, 180% 100%;
+  background-size: 240% 100%, 200% 100%;
   background-position:
     calc(var(--sv-mx) * 100%) 0,
-    calc(var(--sv-my) * -80%) 0;
-  mix-blend-mode: screen;
-}
-
-.burst {
-  position: absolute;
-  width: min(42rem, 90vw);
-  height: min(42rem, 90vw);
-  left: calc(var(--sv-x) - 21rem);
-  top: calc(var(--sv-y) - 21rem);
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    color-mix(in srgb, var(--yellow) 8%, transparent) 20deg,
-    transparent 40deg,
-    color-mix(in srgb, var(--accent) 7%, transparent) 80deg,
-    transparent 110deg,
-    color-mix(in srgb, var(--magenta) 8%, transparent) 160deg,
-    transparent 200deg
-  );
-  filter: blur(28px);
-  opacity: 0.45;
-  animation: sv-burst-pulse 5.5s ease-in-out infinite;
+    calc(var(--sv-my) * -90%) 0;
   mix-blend-mode: screen;
 }
 
@@ -82,26 +160,28 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 70% at 50% 20%, transparent 30%, rgba(0, 0, 0, 0.55) 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--magenta) 6%, transparent), transparent 28%);
+    radial-gradient(ellipse 85% 70% at 50% 35%, transparent 25%, rgba(6, 2, 12, 0.72) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--gwen-pink) 10%, transparent), transparent 30%);
+}
+
+@keyframes sv-wash {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.06);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .halftone,
-  .burst {
+  .watercolor,
+  .halftone {
     animation: none;
   }
 
-  .spotlight,
-  .streaks,
-  .burst {
+  .webCursor {
     left: 50%;
-    top: 20%;
-    transform: translate(-50%, -20%);
-  }
-
-  .burst {
-    left: 50%;
-    top: 15%;
+    top: 28%;
+    transform: translate(-50%, -50%);
   }
 }

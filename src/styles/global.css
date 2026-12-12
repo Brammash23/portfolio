@@ -37,7 +37,10 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--text-primary);
-  background: var(--bg-base);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--gwen-pink) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 30%, color-mix(in srgb, var(--gwen-lavender) 14%, transparent), transparent 50%),
+    var(--bg-base);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
