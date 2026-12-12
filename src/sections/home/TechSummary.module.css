@@ -23,19 +23,28 @@
 }
 
 .group {
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-ink);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   padding: var(--space-4);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--magenta) 28%, #000);
+  transition:
+    transform var(--duration-fast) var(--ease-smash),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.group:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 35%, #000);
 }
 
 .groupLabel {
   font-size: var(--text-sm);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
+  color: var(--accent);
+  font-family: var(--font-comic);
   margin-bottom: var(--space-3);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .items {

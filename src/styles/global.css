@@ -40,9 +40,12 @@ body {
   background: var(--bg-base);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 #root {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -56,17 +59,17 @@ svg {
 
 a {
   color: var(--accent);
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: #67e8f9;
+  color: #7af5ff;
 }
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 h1,
@@ -77,6 +80,14 @@ h4 {
   font-weight: 600;
   line-height: var(--leading-tight);
   color: var(--text-primary);
+}
+
+h1,
+.page-title,
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 p {
@@ -123,10 +134,11 @@ pre {
   z-index: 1000;
   padding: var(--space-2) var(--space-4);
   background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--accent);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   text-decoration: none;
+  box-shadow: var(--shadow-panel-cyan);
   transform: translateY(-200%);
 }
 
@@ -168,4 +180,63 @@ pre {
   color: var(--text-secondary);
   max-width: 40rem;
   margin-bottom: var(--space-6);
+}
+
+/* Comic panel utility */
+.sv-panel {
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.sv-kicker {
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+@keyframes sv-glitch {
+  0%,
+  100% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+  20% {
+    text-shadow:
+      2px 0 var(--magenta),
+      -2px 0 var(--accent);
+    transform: translate(-1px, 0.5px);
+  }
+  40% {
+    text-shadow:
+      -2px 0 var(--magenta),
+      2px 0 var(--accent);
+    transform: translate(1px, -0.5px);
+  }
+  60% {
+    text-shadow: 1px 0 var(--yellow);
+    transform: translate(0);
+  }
+}
+
+@keyframes sv-halftone-drift {
+  from {
+    background-position: 0 0, var(--sv-x) var(--sv-y);
+  }
+  to {
+    background-position: 24px 18px, var(--sv-x) var(--sv-y);
+  }
+}
+
+@keyframes sv-burst-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }

@@ -1,8 +1,14 @@
 .footer {
   margin-top: auto;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  border-top: 2px solid var(--border-ink);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--magenta) 8%, var(--bg-surface)),
+      var(--bg-surface)
+    );
   padding-block: var(--space-6);
+  box-shadow: 0 -4px 0 color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .inner {
@@ -11,7 +17,10 @@
 }
 
 .name {
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .meta {
@@ -30,10 +39,15 @@
   color: var(--text-secondary);
   text-decoration: none;
   font-size: var(--text-sm);
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .links a:hover {
   color: var(--accent);
+  border-color: var(--magenta);
 }
 
 .copy {

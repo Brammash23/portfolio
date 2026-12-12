@@ -1,24 +1,52 @@
 .section {
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-ink);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--bg-surface)), var(--bg-surface));
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 12%, var(--bg-surface)),
+      var(--bg-surface) 45%,
+      color-mix(in srgb, var(--magenta) 10%, var(--bg-surface))
+    );
   padding: var(--space-6);
   margin-bottom: var(--space-7);
+  box-shadow: var(--shadow-panel);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-primary) 14%, transparent) 0.8px,
+    transparent 1px
+  );
+  background-size: 5px 5px;
+  opacity: 0.2;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 80% 20%, black, transparent 70%);
 }
 
 .title {
+  position: relative;
+  font-family: var(--font-display);
   font-size: var(--text-2xl);
   margin-bottom: var(--space-3);
+  text-transform: uppercase;
 }
 
 .body {
+  position: relative;
   color: var(--text-secondary);
   max-width: 36rem;
   margin-bottom: var(--space-5);
 }
 
 .actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);

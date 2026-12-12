@@ -1,9 +1,9 @@
 .card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-ink);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: var(--shadow-panel-cyan);
 }
 
 .titlebar {
@@ -11,8 +11,12 @@
   align-items: center;
   gap: var(--space-3);
   padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border-subtle);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--magenta) 12%, var(--bg-elevated)),
+    var(--bg-elevated)
+  );
 }
 
 .dots {
@@ -25,6 +29,18 @@
   height: 0.45rem;
   border-radius: 999px;
   background: var(--border-strong);
+}
+
+.dots i:nth-child(1) {
+  background: var(--danger);
+}
+
+.dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.dots i:nth-child(3) {
+  background: var(--after);
 }
 
 .title {

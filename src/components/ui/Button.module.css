@@ -4,38 +4,53 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: 2.75rem;
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.15rem;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: 2px solid var(--border-ink);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   transition:
     background var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-smash),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .primary {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
-  color: var(--accent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 28%, var(--bg-elevated)),
+    color-mix(in srgb, var(--magenta) 18%, var(--bg-elevated))
+  );
+  color: var(--text-primary);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--yellow) 70%, #000);
 }
 
 .primary:hover {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  color: #a5f3fc;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--yellow) 70%, #000);
+  color: #fff;
+}
+
+.primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--yellow) 70%, #000);
 }
 
 .secondary {
   background: var(--bg-elevated);
-  border-color: var(--border-subtle);
   color: var(--text-primary);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 45%, #000);
 }
 
 .secondary:hover {
-  border-color: var(--border-strong);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 45%, #000);
   color: #fff;
 }
 
@@ -43,9 +58,13 @@
   background: transparent;
   border-color: transparent;
   color: var(--text-secondary);
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .ghost:hover {
   color: var(--text-primary);
   background: var(--bg-surface);
+  border-color: var(--border-subtle);
 }

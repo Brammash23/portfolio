@@ -1,7 +1,8 @@
 .section {
   padding-block: var(--space-6);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-ink);
+  border-bottom: 2px solid var(--border-ink);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
 }
 
 .header {
@@ -13,7 +14,10 @@
 }
 
 .heading {
+  font-family: var(--font-display);
   font-size: var(--text-xl);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .more {
@@ -38,19 +42,22 @@
   display: block;
   height: 100%;
   padding: var(--space-4);
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-ink);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   text-decoration: none;
   color: inherit;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--magenta) 35%, #000);
   transition:
     border-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    transform var(--duration-fast) var(--ease-smash),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .card:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-subtle));
-  transform: translateY(-1px);
+  transform: translate(-2px, -3px) rotate(-0.4deg);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 45%, #000);
+  border-color: var(--accent);
 }
 
 .title {
@@ -99,7 +106,7 @@
 
 .chips li {
   padding: 0.25rem 0.55rem;
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   color: var(--text-secondary);
