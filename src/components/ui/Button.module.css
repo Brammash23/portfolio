@@ -56,15 +56,16 @@
 
 .ghost {
   background: transparent;
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--border-ink) 35%, transparent);
   color: var(--text-secondary);
   box-shadow: none;
   text-transform: none;
   letter-spacing: 0;
+  font-weight: 500;
 }
 
 .ghost:hover {
-  color: var(--text-primary);
-  background: var(--bg-surface);
-  border-color: var(--border-subtle);
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--accent);
 }

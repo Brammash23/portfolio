@@ -10,13 +10,14 @@
   position: absolute;
   inset: -15%;
   background:
-    radial-gradient(ellipse 55% 45% at 18% 12%, color-mix(in srgb, var(--gwen-pink) 38%, transparent), transparent 62%),
-    radial-gradient(ellipse 50% 40% at 82% 18%, color-mix(in srgb, var(--gwen-lavender) 32%, transparent), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 50% 88%, color-mix(in srgb, var(--gwen-sky) 22%, transparent), transparent 65%),
-    radial-gradient(ellipse 40% 35% at 70% 60%, color-mix(in srgb, var(--magenta) 18%, transparent), transparent 70%);
-  filter: blur(8px);
-  opacity: 0.9;
+    radial-gradient(ellipse 55% 45% at 18% 12%, color-mix(in srgb, var(--gwen-pink) 42%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 40% at 82% 18%, color-mix(in srgb, var(--gwen-lavender) 36%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 88%, color-mix(in srgb, var(--gwen-sky) 24%, transparent), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 70% 60%, color-mix(in srgb, var(--magenta) 20%, transparent), transparent 70%);
+  filter: blur(10px);
+  opacity: 0.75;
   animation: sv-wash 14s ease-in-out infinite alternate;
+  mask-image: linear-gradient(to bottom, black 0%, black 35%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.25) 100%);
 }
 
 .halftone {

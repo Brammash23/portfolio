@@ -161,12 +161,23 @@ pre {
 .section-title {
   font-size: var(--text-2xl);
   margin-bottom: var(--space-2);
+  color: #fff;
 }
 
 .section-lead {
   color: var(--text-secondary);
   max-width: 40rem;
   margin-bottom: var(--space-5);
+  line-height: var(--leading-snug);
+}
+
+/* Content surfaces stay opaque so FX never washes out hiring copy */
+.section .card,
+.page .card,
+[class*='TerminalCard'],
+[class*='terminal'] {
+  position: relative;
+  z-index: 1;
 }
 
 .page {

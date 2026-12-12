@@ -1,7 +1,14 @@
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { isTodo, profile } from '@/lib/data'
 import styles from './Hero.module.css'
+
+const PORTAL_PROOF = [
+  { label: 'API latency', value: '~40s → <1s' },
+  { label: 'CRM sync', value: '~5–10s → ~800ms' },
+  { label: 'Focus', value: 'SQL · Sync · .NET' },
+] as const
 
 export function Hero() {
   const resumeReady = !isTodo(profile.links.resumePdf)
@@ -14,7 +21,7 @@ export function Hero() {
           <div className={styles.slash} aria-hidden="true" />
           <div className={styles.glow} aria-hidden="true" />
 
-          <p className={styles.kicker}>Earth-65 · Across the backend multiverse</p>
+          <p className={styles.kicker}>Earth-65 aesthetic · Backend systems focus</p>
 
           {profile.openTo.status ? (
             <Badge tone="accent" className={styles.status}>
@@ -45,16 +52,34 @@ export function Hero() {
                 Contact
               </Button>
             )}
+            <Button to="/impact" variant="ghost">
+              Impact metrics
+            </Button>
           </div>
         </div>
 
-        <aside className={styles.flipWorld} aria-hidden="true">
-          <div className={styles.flipInner}>
-            <p className={styles.flipLabel}>Gwen dimension</p>
-            <p className={styles.flipTitle}>gravity optional</p>
-            <div className={styles.flipSkyline} />
-            <div className={styles.flipWeb} />
-            <p className={styles.flipEcho}>{profile.name.split(' ')[0]}</p>
+        <aside className={styles.portal} aria-label="Quick recruiter snapshot">
+          <div className={styles.portalWorld} aria-hidden="true">
+            <div className={styles.portalSkyline} />
+            <div className={styles.portalWeb} />
+            <div className={styles.portalWeb} data-alt="" />
+            <p className={styles.portalWatermark}>gravity optional</p>
+          </div>
+
+          <div className={styles.portalGlass}>
+            <p className={styles.portalKicker}>Recruiter snapshot</p>
+            <h2 className={styles.portalHeading}>Production backend proof</h2>
+            <ul className={styles.proofList}>
+              {PORTAL_PROOF.map((item) => (
+                <li key={item.label}>
+                  <span className={styles.proofLabel}>{item.label}</span>
+                  <span className={styles.proofValue}>{item.value}</span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/case-studies" className={styles.portalLink}>
+              Open case studies →
+            </Link>
           </div>
         </aside>
       </div>

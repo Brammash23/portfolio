@@ -3,16 +3,17 @@
   margin-block: var(--space-6);
   margin-inline: calc(50% - 50vw);
   width: 100vw;
-  padding: var(--space-6) max(1rem, calc((100vw - var(--content-max)) / 2));
+  padding: var(--space-7) max(1rem, calc((100vw - var(--content-max)) / 2));
   border-block: 2px solid var(--border-ink);
   background:
-    radial-gradient(ellipse 60% 80% at 20% 50%, color-mix(in srgb, var(--gwen-pink) 28%, transparent), transparent 60%),
-    radial-gradient(ellipse 50% 70% at 85% 40%, color-mix(in srgb, var(--gwen-lavender) 24%, transparent), transparent 55%),
-    linear-gradient(180deg, #1a0a28, #0d0618 55%, #1a0a28);
+    radial-gradient(ellipse 55% 90% at 12% 40%, color-mix(in srgb, var(--gwen-pink) 34%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 80% at 90% 55%, color-mix(in srgb, var(--gwen-lavender) 28%, transparent), transparent 58%),
+    radial-gradient(ellipse 40% 50% at 50% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    linear-gradient(180deg, #1f0c30, #0c0614 55%, #1a0a28);
   overflow: hidden;
   box-shadow:
-    inset 0 12px 40px color-mix(in srgb, var(--gwen-pink) 12%, transparent),
-    inset 0 -12px 40px color-mix(in srgb, var(--accent) 10%, transparent);
+    inset 0 16px 48px color-mix(in srgb, var(--gwen-pink) 14%, transparent),
+    inset 0 -16px 48px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .break::before {
@@ -21,81 +22,131 @@
   inset: 0;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--border-ink) 22%, transparent) 0.7px,
+    color-mix(in srgb, var(--border-ink) 20%, transparent) 0.7px,
     transparent 1px
   );
   background-size: 5px 5px;
-  opacity: 0.2;
+  opacity: 0.22;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
 }
 
 .rail {
   position: relative;
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
   z-index: 1;
+  align-items: stretch;
 }
 
 .upright {
-  max-width: 34rem;
+  max-width: 36rem;
+  padding: var(--space-5);
+  border: 2px solid color-mix(in srgb, var(--border-ink) 75%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, #10081a 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--magenta) 30%, #000);
 }
 
 .kicker {
-  font-family: var(--font-comic);
-  font-size: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gwen-pink);
   margin-bottom: var(--space-2);
-  text-shadow: 2px 2px 0 color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-size: clamp(1.45rem, 3vw, 2rem);
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-3);
-  text-shadow:
-    2px 0 color-mix(in srgb, var(--magenta) 40%, transparent),
-    -2px 0 color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #fff;
 }
 
 .copy {
-  color: var(--text-secondary);
+  color: #e4d4f2;
   font-size: var(--text-base);
   line-height: var(--leading-snug);
-  max-width: 36rem;
+  max-width: 34rem;
+  margin-bottom: var(--space-5);
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pointLink {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.pointLink:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-elevated));
+  transform: translateX(3px);
+}
+
+.pointLabel {
+  font-weight: 600;
+  color: #fff;
+  font-size: var(--text-sm);
+}
+
+.pointHint {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 }
 
 .inverted {
+  position: relative;
   border: 2px solid color-mix(in srgb, var(--gwen-pink) 65%, var(--border-ink));
   border-radius: var(--radius-lg);
-  min-height: 11rem;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--gwen-pink) 20%, #2a1440), #12081c);
-  box-shadow: 5px 5px 0 color-mix(in srgb, var(--yellow) 40%, #000);
+  min-height: 14rem;
   overflow: hidden;
-}
-
-.invertedInner {
-  min-height: 11rem;
-  height: 100%;
-  padding: var(--space-5);
-  transform: rotate(180deg);
-  position: relative;
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--yellow) 35%, #000);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
 }
 
-.invertedTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  text-transform: uppercase;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
+.skyWorld {
+  position: relative;
+  flex: 1;
+  min-height: 12rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--gwen-pink) 40%, transparent), transparent 55%),
+    linear-gradient(180deg, #5a2870, #160a22 70%);
+}
+
+.skyline {
+  position: absolute;
+  inset: 0 0 20%;
+  transform: scaleY(-1);
+  background:
+    linear-gradient(90deg, transparent 2%, color-mix(in srgb, #fff 30%, transparent) 2% 5%, transparent 5% 11%),
+    linear-gradient(90deg, transparent 14%, color-mix(in srgb, var(--accent) 38%, transparent) 14% 21%, transparent 21% 27%),
+    linear-gradient(90deg, transparent 33%, color-mix(in srgb, var(--gwen-pink) 44%, transparent) 33% 45%, transparent 45% 51%),
+    linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--gwen-lavender) 40%, transparent) 55% 65%, transparent 65% 71%),
+    linear-gradient(90deg, transparent 76%, color-mix(in srgb, var(--yellow) 28%, transparent) 76% 88%, transparent 88%);
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
 }
 
 .webs {
@@ -106,56 +157,65 @@
 
 .webs span {
   position: absolute;
-  width: 8rem;
-  height: 8rem;
-  opacity: 0.4;
+  width: 9rem;
+  height: 9rem;
+  opacity: 0.5;
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
     transparent 0deg 16deg,
-    color-mix(in srgb, var(--accent) 55%, transparent) 16deg 16.7deg
+    color-mix(in srgb, var(--accent) 60%, transparent) 16deg 16.7deg
   );
   mask-image: radial-gradient(circle, black 10%, transparent 68%);
-  animation: sv-web-spin 22s linear infinite;
+  animation: sv-web-spin 20s linear infinite;
 }
 
 .webs span:nth-child(1) {
-  top: 8%;
-  left: 8%;
+  top: 10%;
+  left: 10%;
 }
 
 .webs span:nth-child(2) {
-  top: 20%;
-  right: 12%;
-  width: 6rem;
-  height: 6rem;
-  animation-duration: 30s;
+  top: 18%;
+  right: 8%;
+  width: 7rem;
+  height: 7rem;
+  animation-duration: 28s;
   animation-direction: reverse;
-  opacity: 0.3;
 }
 
 .webs span:nth-child(3) {
-  bottom: 10%;
-  left: 40%;
-  width: 5rem;
-  height: 5rem;
-  animation-duration: 18s;
-  opacity: 0.25;
+  bottom: 18%;
+  left: 38%;
+  width: 6rem;
+  height: 6rem;
+  animation-duration: 16s;
+  opacity: 0.35;
 }
 
-.skyline {
+.flipMark {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 48%;
-  background:
-    linear-gradient(90deg, transparent 2%, color-mix(in srgb, var(--text-primary) 25%, transparent) 2% 5%, transparent 5% 12%),
-    linear-gradient(90deg, transparent 16%, color-mix(in srgb, var(--accent) 30%, transparent) 16% 22%, transparent 22% 28%),
-    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--gwen-pink) 32%, transparent) 34% 44%, transparent 44% 50%),
-    linear-gradient(90deg, transparent 56%, color-mix(in srgb, var(--gwen-lavender) 30%, transparent) 56% 64%, transparent 64% 70%),
-    linear-gradient(90deg, transparent 76%, color-mix(in srgb, var(--yellow) 24%, transparent) 76% 86%, transparent 86%);
-  mask-image: linear-gradient(to bottom, black, transparent);
-  opacity: 0.9;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%) rotate(180deg);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--border-ink) 28%, transparent);
+  pointer-events: none;
+}
+
+.caption {
+  position: relative;
+  z-index: 1;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: color-mix(in srgb, #0c0614 90%, transparent);
+  border-top: 1px solid var(--border-subtle);
 }
 
 @keyframes sv-web-spin {
@@ -166,8 +226,7 @@
 
 @media (min-width: 900px) {
   .rail {
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
+    grid-template-columns: 1.05fr 0.95fr;
     gap: var(--space-6);
   }
 
@@ -175,8 +234,8 @@
     min-height: 100%;
   }
 
-  .invertedInner {
-    min-height: 14rem;
+  .skyWorld {
+    min-height: 16rem;
   }
 }
 

@@ -11,10 +11,10 @@
   --border-strong: #6a4a88;
   --border-ink: #ffe8f4;
 
-  /* Text */
-  --text-primary: #fff0f7;
-  --text-secondary: #d4b8e8;
-  --text-muted: #9a7ab0;
+  /* Text — high contrast for recruiter scanning */
+  --text-primary: #fff7fb;
+  --text-secondary: #e6d6f4;
+  --text-muted: #b39cc8;
 
   /* Gwen / Spider-Verse accents */
   --accent: #7ef0ff;
