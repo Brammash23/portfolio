@@ -13,7 +13,7 @@ export function N1QueryDiagram() {
             <li>SELECT * FROM parties</li>
             <li>SELECT … WHERE party_id = 1</li>
             <li>SELECT … WHERE party_id = 2</li>
-            <li>… × ~1,000</li>
+            <li>… × ~100</li>
             <li>PHP concatenation loops</li>
           </ul>
         </div>
@@ -60,7 +60,7 @@ export function N1QueryDiagram() {
         <li>Illustrative only — no employer table names.</li>
       </ol>
       <p className={styles.caption}>
-        Measured on Abacux production/staging data, as reported by the author.
+        Measured on AbacuX production data, as reported by the author.
       </p>
     </div>
   )

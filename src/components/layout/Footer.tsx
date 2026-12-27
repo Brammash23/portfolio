@@ -30,6 +30,10 @@ export function Footer() {
           {!isTodo(profile.links.email) ? (
             <a href={`mailto:${profile.links.email}`}>Email</a>
           ) : null}
+          <a href={`tel:${profile.links.phone.replace(/[^\d+]/g, '')}`}>{profile.links.phone}</a>
+          {!isTodo(profile.links.resumePdf) ? (
+            <a href={profile.links.resumePdf}>Resume</a>
+          ) : null}
           <Link to="/contact">Contact</Link>
         </div>
         <p className={styles.copy}>© {year} {profile.name}</p>

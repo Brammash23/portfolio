@@ -4,11 +4,11 @@
       "title": "Replacing N+1 loops with SQL JOINs: a 40s to sub-second API",
       "slug": "n1-to-sql-joins",
       "category": "SQL Optimization",
-      "description": "How moving related-data assembly from PHP loops into JOINs collapsed a party listing from ~40s to under 1s.",
+      "description": "How moving related-data assembly from PHP loops into JOINs collapsed a party listing from 40 seconds to under 1 second.",
       "publishedAt": "2025-10-01",
       "tags": ["Laravel", "PostgreSQL", "N+1", "performance"],
       "featured": true,
-      "content": "## The symptom\n\nA party listing API returning about 1,000 records took roughly 40 seconds. Users felt it on every ERP screen that needed the list.\n\n## What was wrong\n\nQuery logs showed repeated related fetches (N+1) and PHP loops that concatenated values after the fact. The database already had the rows; the application was doing set work one row at a time.\n\n## The change\n\nReplace chatty ORM access with explicit JOINs and database-side concatenation. Keep the response shape, change where the work runs.\n\n```sql\n-- Illustrative only — not production schema\nSELECT p.id, p.name, string_agg(t.label, ', ') AS tags\nFROM parties p\nLEFT JOIN party_tags pt ON pt.party_id = p.id\nLEFT JOIN tags t ON t.id = pt.tag_id\nGROUP BY p.id, p.name;\n```\n\n## Result\n\nSelf-reported on Abacux data: ~40 s → under 1 s. Not an independent benchmark.\n\n## Takeaway\n\nIf you are looping in the app over data the database can join, measure the queries before tuning serializers."
+      "content": "## The symptom\n\nA party listing API (approximately 100 records) took about 40 seconds. Users felt it on every ERP screen that needed the list.\n\n## What was wrong\n\nQuery logs showed repeated related fetches (N+1) and PHP loops that concatenated values after the fact. The database already had the rows; the application was doing set work one row at a time.\n\n## The change\n\nReplace chatty ORM access with explicit JOINs and database-side concatenation. Keep the response shape, change where the work runs.\n\n```sql\n-- Illustrative only — not production schema\nSELECT p.id, p.name, string_agg(t.label, ', ') AS tags\nFROM parties p\nLEFT JOIN party_tags pt ON pt.party_id = p.id\nLEFT JOIN tags t ON t.id = pt.tag_id\nGROUP BY p.id, p.name;\n```\n\n## Result\n\nSelf-reported on AbacuX data: 40 s → under 1 s. Not an independent benchmark.\n\n## Takeaway\n\nIf you are looping in the app over data the database can join, measure the queries before tuning serializers."
     },
     {
       "title": "Outbox + per-machine cursors: incremental sync without re-sending everything",
@@ -38,17 +38,17 @@
       "publishedAt": "2025-10-22",
       "tags": ["locking", "transactions", "inventory", "Laravel"],
       "featured": false,
-      "content": "## What locks protect\n\nUnder concurrent POS/ERP updates, two transactions can read the same quantity and both write a stale result. Row-level or product-level locks inside a transaction serialize the critical section.\n\n```sql\n-- Illustrative\nBEGIN;\nSELECT quantity FROM stock WHERE product_id = $1 FOR UPDATE;\n-- compute and update\nCOMMIT;\n```\n\n## What locks do not protect\n\n- Duplicate HTTP retries (need idempotency keys / fingerprints)\n- Sync delivery duplicates (need idempotent apply + cursors)\n- Business rules outside the locked rows\n\n## Scope note\n\nThese techniques were applied in the Laravel/PostgreSQL Abacux work. Do not assume the same locking design on the C# LAN hub unless implemented there separately."
+      "content": "## What locks protect\n\nUnder concurrent POS/ERP updates, two transactions can read the same quantity and both write a stale result. Row-level or product-level locks inside a transaction serialize the critical section.\n\n```sql\n-- Illustrative\nBEGIN;\nSELECT quantity FROM stock WHERE product_id = $1 FOR UPDATE;\n-- compute and update\nCOMMIT;\n```\n\n## What locks do not protect\n\n- Duplicate HTTP retries (need idempotency keys / fingerprints)\n- Sync delivery duplicates (need idempotent apply + cursors)\n- Business rules outside the locked rows\n\n## Scope note\n\nThese techniques were applied in the Laravel/PostgreSQL AbacuX work. The C# LAN POS hub uses atomic inventory reservations; do not assume the same row-lock design there unless implemented separately."
     },
     {
-      "title": "Moving from Laravel to ASP.NET Core Minimal APIs: what carried over",
+      "title": "C#/.NET POS hub work: LAN reservations, SignalR, and persistence",
       "slug": "laravel-to-aspnet-minimal-apis",
       "category": "C# / .NET",
-      "description": "Consistency, thin sync APIs, and SQL-aware design transfer across stacks—without inventing .NET metrics.",
+      "description": "How the AbacuX POS LAN hub uses Minimal APIs, atomic inventory reservations, and SignalR for multi-terminal coordination.",
       "publishedAt": "2025-11-01",
-      "tags": ["C#", ".NET Core", "Minimal APIs", "career"],
+      "tags": ["C#", ".NET 10", "Minimal APIs", "SignalR"],
       "featured": false,
-      "content": "## What transferred\n\n- Clear consistency authority (who owns inventory truth)\n- Thin sync surfaces instead of chatty round-trips\n- Respect for failure modes: retries, partial progress, onboarding\n- SQL-aware performance instincts (measure, then shape queries)\n\n## What did not transfer by default\n\nLaravel-era outbox details, request fingerprints, and row locks are **not** automatically present in the ASP.NET Core LAN inventory hub. Claim only what that system implements.\n\n## Current work\n\nPOS billing, invoicing, delivery challans, inventory, EF Core access, and hub-and-client LAN sync via Minimal APIs—described qualitatively, without invented timings.\n\n## Positioning\n\nPHP/Laravel depth is proof of production backend judgment. C#/.NET Core is where that judgment is applied next—not a rewrite of history."
+      "content": "## Hub authority\n\nMultiple POS terminals need one LAN authority for serial-number and batch-tracked inventory. The hub uses ASP.NET Core Minimal APIs, dependency injection, and SQLite, with atomic reservations so two terminals cannot oversell the same stock.\n\n## Real-time coordination\n\nSignalR carries table reservation and Kitchen Order Ticket updates across desktop and web applications.\n\n## Persistence and cloud sync\n\nBilling, invoicing, delivery challans, and inventory movement live in C#, Entity Framework Core, and LINQ, including before-tax and after-tax discount rules. Background jobs persist invoices and sync to the cloud with partial-failure handling: failed records are isolated for retry without blocking valid transactions.\n\n## Scope\n\nLaravel outbox, request-hash idempotency, and advisory locks belong to the ERP sync work. The LAN hub is judged on the POS guarantees it actually implements."
     }
   ]
 }

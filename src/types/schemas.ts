@@ -40,6 +40,7 @@ export const profileSchema = z.object({
     github: z.string().url(),
     email: z.string().min(1),
     linkedin: z.string().min(1),
+    phone: z.string().min(1),
     resumePdf: z.string().min(1),
   }),
   seo: z.object({
@@ -50,6 +51,23 @@ export const profileSchema = z.object({
   }),
   selfReportedFootnote: z.string().min(1),
   codeDisclaimer: z.string().min(1),
+  education: z.object({
+    school: z.string().min(1),
+    location: z.string().min(1),
+    program: z.string().min(1),
+    startDate: z.string().min(1),
+    endDate: z.string().min(1),
+    cgpa: z.string().min(1),
+  }),
+  certifications: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        issuer: z.string().min(1),
+        url: z.string().url(),
+      }),
+    )
+    .min(1),
 })
 
 export const achievementSchema = z.object({

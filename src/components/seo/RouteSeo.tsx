@@ -23,7 +23,7 @@ function matchPath(pathname: string): {
     return {
       title: 'Engineering Impact',
       description:
-        'Self-reported before/after backend performance results from Abacux ERP and desktop sync work.',
+        'Self-reported before/after backend performance results from AbacuX ERP and POS work.',
     }
   }
 
@@ -31,7 +31,7 @@ function matchPath(pathname: string): {
     return {
       title: 'Professional Experience',
       description:
-        'Junior Backend Software Developer at Elroi Software Solutions — Laravel, PostgreSQL, and C#/.NET Core.',
+        'Software Developer at Elroi Software Solutions — C#/.NET, PHP/Laravel, and SQL.',
     }
   }
 
@@ -58,7 +58,7 @@ function matchPath(pathname: string): {
     return {
       title: 'Featured Projects',
       description:
-        'PostgreSQL Query Analyzer, LAN inventory synchronization, and professional desktop sync architecture.',
+        'PostgreSQL Query Analyzer, AbacuX POS LAN hub, and professional desktop sync architecture.',
     }
   }
 
@@ -66,7 +66,7 @@ function matchPath(pathname: string): {
     return {
       title: 'Technical Expertise',
       description:
-        'Evidence-based backend skills across PHP/Laravel, C#/.NET Core, PostgreSQL, sync, and performance work.',
+        'Evidence-based backend skills across C#/.NET, PHP/Laravel, SQL, sync, and performance work.',
     }
   }
 
@@ -109,7 +109,7 @@ function matchPath(pathname: string): {
   if (pathname === '/contact') {
     return {
       title: 'Contact',
-      description: `Contact ${profile.name} for junior .NET / ASP.NET Core and backend roles.`,
+      description: `Contact ${profile.name} for Backend Software Developer roles.`,
     }
   }
 

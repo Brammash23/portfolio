@@ -23,8 +23,8 @@ export function ExpertisePage() {
       <header>
         <h1 className="page-title">Technical Expertise</h1>
         <p className="page-lead">
-          Depth labels are evidence-based—not percentage bars. Strongest area:{' '}
-          {profile.strongestArea.toLowerCase()}.
+          Depth labels are evidence-based. C#, PHP, and SQL are all production skills. Strongest area:{' '}
+          {profile.strongestArea}.
         </p>
       </header>
 

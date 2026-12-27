@@ -1,14 +1,13 @@
 .footer {
   margin-top: auto;
-  border-top: 2px solid var(--border-ink);
+  border-top: 1px solid var(--border-subtle);
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--magenta) 8%, var(--bg-surface)),
+      color-mix(in srgb, var(--terracotta) 10%, var(--bg-surface)),
       var(--bg-surface)
     );
   padding-block: var(--space-6);
-  box-shadow: 0 -4px 0 color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .inner {
@@ -18,9 +17,8 @@
 
 .name {
   font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .meta {
@@ -47,7 +45,7 @@
 
 .links a:hover {
   color: var(--accent);
-  border-color: var(--magenta);
+  border-color: var(--accent);
 }
 
 .copy {

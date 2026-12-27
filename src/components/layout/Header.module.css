@@ -3,10 +3,9 @@
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  border-bottom: 2px solid var(--border-ink);
-  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--magenta) 25%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border-ink) 22%, var(--border-subtle));
+  background: color-mix(in srgb, var(--bg-base) 86%, transparent);
+  backdrop-filter: blur(14px);
 }
 
 .inner {
@@ -28,25 +27,24 @@
 .brandMark {
   display: grid;
   place-items: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: var(--radius-md);
-  border: 2px solid var(--border-ink);
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border-subtle));
   background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent) 35%, var(--bg-elevated)),
-    color-mix(in srgb, var(--magenta) 28%, var(--bg-elevated))
+    145deg,
+    color-mix(in srgb, var(--accent) 42%, var(--bg-elevated)),
+    color-mix(in srgb, var(--terracotta) 28%, var(--bg-elevated))
   );
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   letter-spacing: -0.02em;
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--yellow) 55%, #000);
-  transition: transform var(--duration-fast) var(--ease-smash);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .brand:hover .brandMark {
-  transform: rotate(-6deg) scale(1.05);
+  transform: scale(1.05);
 }
 
 .brandText {
@@ -57,11 +55,9 @@
 
 .brandName {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--text-sm);
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .brandRole {
@@ -98,15 +94,13 @@
 .menuButton {
   display: inline-flex;
   margin-left: auto;
-  padding: 0.45rem 0.75rem;
-  border-radius: var(--radius-md);
-  border: 2px solid var(--border-ink);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-secondary);
   cursor: pointer;
-  font-family: var(--font-comic);
-  letter-spacing: 0.06em;
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 40%, #000);
+  font-weight: 600;
 }
 
 .nav {
@@ -117,22 +111,20 @@
   color: var(--text-secondary);
   text-decoration: none;
   font-size: var(--text-sm);
-  padding: 0.35rem 0.55rem;
-  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
   border: 1px solid transparent;
   transition:
     color var(--duration-fast) var(--ease-out),
     background var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .link:hover,
 .active {
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--magenta) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-elevated));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border-subtle));
 }
 
 @media (max-width: 1023px) {
@@ -146,8 +138,7 @@
     gap: var(--space-1);
     padding: var(--space-4);
     background: var(--bg-base);
-    border-bottom: 2px solid var(--border-ink);
-    box-shadow: 0 8px 0 color-mix(in srgb, var(--magenta) 20%, transparent);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .openBadge {

@@ -11,7 +11,7 @@
         },
         {
           "name": "C#",
-          "depth": "professional-growing",
+          "depth": "production",
           "caseStudySlugs": ["aspnet-lan-inventory-sync"]
         },
         {
@@ -31,8 +31,18 @@
           "caseStudySlugs": ["laravel-api-performance", "crm-sync-optimization"]
         },
         {
-          "name": ".NET Core / ASP.NET Core Minimal APIs",
-          "depth": "professional-growing",
+          "name": ".NET 10 / ASP.NET Core Minimal APIs / MVC",
+          "depth": "production",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        },
+        {
+          "name": "LINQ",
+          "depth": "production",
+          "caseStudySlugs": ["aspnet-lan-inventory-sync"]
+        },
+        {
+          "name": "SignalR",
+          "depth": "production",
           "caseStudySlugs": ["aspnet-lan-inventory-sync"]
         },
         {
@@ -42,7 +52,7 @@
         },
         {
           "name": "Entity Framework Core",
-          "depth": "professional-growing",
+          "depth": "production",
           "caseStudySlugs": ["aspnet-lan-inventory-sync"]
         }
       ]
@@ -57,9 +67,14 @@
           "caseStudySlugs": ["laravel-api-performance", "outbox-cursor-sync"]
         },
         {
-          "name": "MySQL",
+          "name": "Microsoft SQL Server",
+          "depth": "familiar",
+          "caseStudySlugs": []
+        },
+        {
+          "name": "SQLite",
           "depth": "production",
-          "caseStudySlugs": ["crm-sync-optimization"]
+          "caseStudySlugs": ["aspnet-lan-inventory-sync", "crm-sync-optimization"]
         },
         {
           "name": "EXPLAIN ANALYZE / indexing / JOINs",
@@ -89,7 +104,7 @@
         },
         {
           "name": "Hub-and-client LAN sync",
-          "depth": "professional-growing",
+          "depth": "production",
           "caseStudySlugs": ["aspnet-lan-inventory-sync"]
         },
         {
@@ -129,7 +144,7 @@
           "caseStudySlugs": []
         },
         {
-          "name": "Git / Postman / pgAdmin / Composer",
+          "name": "Git / Postman / Visual Studio / Linux",
           "depth": "production",
           "caseStudySlugs": []
         }
@@ -138,7 +153,7 @@
   ],
   "askMeAbout": [
     {
-      "question": "How did you take a ~1,000-row party listing from ~40s to under 1s?",
+      "question": "How did you take a party listing API from 40 seconds to under 1 second?",
       "caseStudySlug": "laravel-api-performance"
     },
     {
@@ -162,11 +177,11 @@
       "caseStudySlug": "inventory-concurrency-locking"
     },
     {
-      "question": "How did you shrink a 12-lakh-record desktop export to ~7 seconds end-to-end?",
+      "question": "How did you reduce initial synchronization for 1M+ ERP records from 12+ minutes to 15 seconds?",
       "caseStudySlug": "large-scale-desktop-export"
     },
     {
-      "question": "How does the ASP.NET Core LAN inventory hub keep clients consistent?",
+      "question": "How does the LAN POS hub prevent concurrent overselling across terminals?",
       "caseStudySlug": "aspnet-lan-inventory-sync"
     }
   ]

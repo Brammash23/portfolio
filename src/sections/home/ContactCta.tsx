@@ -9,13 +9,18 @@ export function ContactCta() {
         Let’s talk backend systems
       </h2>
       <p className={styles.body}>
-        Open to {profile.openTo.targets.join(', ').toLowerCase()} roles in junior .NET /
-        ASP.NET Core and backend engineering.
+        Open to {profile.openTo.targets.join(', ').toLowerCase()} Backend Software Developer
+        roles. C#, PHP, and SQL are all part of the production stack.
       </p>
       <div className={styles.actions}>
         {!isTodo(profile.links.email) ? (
           <Button href={`mailto:${profile.links.email}`} variant="primary">
             Email me
+          </Button>
+        ) : null}
+        {!isTodo(profile.links.resumePdf) ? (
+          <Button href={profile.links.resumePdf} variant="secondary" download>
+            Download resume
           </Button>
         ) : null}
         <Button to="/contact" variant="secondary">

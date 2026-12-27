@@ -26,7 +26,7 @@ export function FlagshipTeaser() {
       <p className="section-lead">{study.teaser}</p>
 
       <TerminalCard title="sync · outbox · cursor">
-        <p className={styles.kicker}>Outbox + per-machine cursors</p>
+        <p className={styles.kicker}>Transactional outbox · per-device acks</p>
         <h3 className={styles.title}>{study.title}</h3>
         <p className={styles.result}>{study.headlineResult}</p>
 

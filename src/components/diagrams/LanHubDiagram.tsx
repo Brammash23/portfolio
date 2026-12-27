@@ -3,7 +3,7 @@ import styles from './diagram.module.css'
 export function LanHubDiagram() {
   return (
     <div className={styles.diagram}>
-      <p className={styles.title}>LAN hub-and-client inventory topology</p>
+      <p className={styles.title}>LAN POS hub-and-client topology</p>
       <div className={styles.grid2}>
         <div className={styles.panel}>
           <p className={styles.panelTitle}>
@@ -11,15 +11,15 @@ export function LanHubDiagram() {
           </p>
           <div className={styles.nodeRow}>
             <span className={styles.node}>ASP.NET Core Minimal APIs</span>
-            <span className={styles.node}>EF Core inventory</span>
+            <span className={styles.node}>SQLite + EF Core</span>
           </div>
         </div>
         <div className={styles.panel}>
           <p className={styles.panelTitle}>Clients on LAN</p>
           <div className={styles.nodeRow}>
-            <span className={styles.node}>POS client</span>
-            <span className={styles.node}>POS client</span>
-            <span className={styles.node}>…</span>
+            <span className={styles.node}>Desktop POS</span>
+            <span className={styles.node}>Web POS</span>
+            <span className={styles.node}>Kitchen / tables</span>
           </div>
         </div>
       </div>
@@ -57,14 +57,8 @@ export function LanHubDiagram() {
 
       <ol className={styles.fallback}>
         <li>Hub exposes ASP.NET Core Minimal API endpoints on the local network.</li>
-        <li>Clients sync inventory against the hub; the hub remains the consistency authority.</li>
-        <li>
-          Professional implementation work described qualitatively—no invented .NET metrics.
-        </li>
-        <li>
-          Do not assume Laravel outbox/lock/fingerprint designs are present here unless separately
-          implemented.
-        </li>
+        <li>Atomic serial-number and batch reservations prevent concurrent overselling.</li>
+        <li>SignalR coordinates table reservation and Kitchen Order Ticket updates.</li>
       </ol>
       <p className={styles.caption}>
         Topology sketch only. Employer-specific endpoints and schemas are not published.

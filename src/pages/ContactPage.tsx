@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { TerminalCard } from '@/components/ui/TerminalCard'
 import { isTodo, profile } from '@/lib/data'
 import styles from './ContactPage.module.css'
 
 const TARGET_ROLES = [
-  'Junior .NET Backend Developer',
-  'Junior ASP.NET Core Developer',
   'Backend Software Developer',
-  'Junior Software Engineer – Backend',
+  'C# / ASP.NET Core Developer',
+  'PHP / Laravel Backend Developer',
+  'SQL-focused Backend Engineer',
 ]
+
+function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
+}
 
 export function ContactPage() {
   return (
@@ -23,20 +28,31 @@ export function ContactPage() {
         ) : null}
         <h1 className="page-title">Contact</h1>
         <p className="page-lead">
-          Open to junior .NET / ASP.NET Core and backend roles. Prefer email for first contact.
+          Open to Backend Software Developer roles across C#/.NET, PHP/Laravel, and SQL.
+          Email, phone, or LinkedIn all work for first contact.
         </p>
       </header>
 
-      <TerminalCard title="contact · mailto">
+      <TerminalCard title="contact">
         <dl className={styles.list}>
           <div>
-            <dt>Email</dt>
+            <dt>
+              <Icon name="mail" size={14} /> Email
+            </dt>
             <dd>
               {isTodo(profile.links.email) ? (
                 <span>TODO</span>
               ) : (
                 <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
               )}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Icon name="phone" size={14} /> Phone
+            </dt>
+            <dd>
+              <a href={telHref(profile.links.phone)}>{profile.links.phone}</a>
             </dd>
           </div>
           <div>
@@ -62,7 +78,9 @@ export function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt>Resume</dt>
+            <dt>
+              <Icon name="download" size={14} /> Resume
+            </dt>
             <dd>
               {isTodo(profile.links.resumePdf) ? (
                 <span>TODO — PDF not provided yet</span>
@@ -72,11 +90,11 @@ export function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt>Location</dt>
+            <dt>
+              <Icon name="map" size={14} /> Location
+            </dt>
             <dd>
-              {isTodo(profile.location.city)
-                ? `India (city TODO)`
-                : `${profile.location.city}, ${profile.location.country}`}
+              {profile.location.city}, {profile.location.country}
             </dd>
           </div>
         </dl>
@@ -87,6 +105,9 @@ export function ContactPage() {
               Email {profile.name.split(' ')[0]}
             </Button>
           ) : null}
+          <Button href={telHref(profile.links.phone)} variant="secondary">
+            Call {profile.links.phone}
+          </Button>
           {!isTodo(profile.links.linkedin) ? (
             <Button
               href={profile.links.linkedin}
@@ -97,9 +118,11 @@ export function ContactPage() {
               LinkedIn
             </Button>
           ) : null}
-          <Button to="/github" variant="ghost">
-            GitHub page
-          </Button>
+          {!isTodo(profile.links.resumePdf) ? (
+            <Button href={profile.links.resumePdf} variant="ghost">
+              Resume
+            </Button>
+          ) : null}
         </div>
       </TerminalCard>
 

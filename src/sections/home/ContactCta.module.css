@@ -1,12 +1,12 @@
 .section {
-  border: 2px solid var(--border-ink);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--gwen-pink) 18%, var(--bg-surface)),
+      color-mix(in srgb, var(--terracotta) 16%, var(--bg-surface)),
       var(--bg-surface) 42%,
-      color-mix(in srgb, var(--gwen-lavender) 14%, var(--bg-surface))
+      color-mix(in srgb, var(--accent) 14%, var(--bg-surface))
     );
   padding: var(--space-6);
   margin-bottom: var(--space-7);
@@ -35,7 +35,6 @@
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   margin-bottom: var(--space-3);
-  text-transform: uppercase;
 }
 
 .body {

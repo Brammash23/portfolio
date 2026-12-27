@@ -23,28 +23,31 @@
     },
     {
       "slug": "lan-inventory-synchronization",
-      "title": "LAN Inventory Synchronization",
-      "purpose": "Hub-and-client inventory synchronization over a local network using ASP.NET Core Minimal APIs and EF Core for centralized consistency.",
-      "stack": ["C#", "ASP.NET Core Minimal APIs", "Entity Framework Core"],
-      "status": "in-progress",
+      "title": "AbacuX POS and LAN Hub",
+      "purpose": "Centralized LAN POS hub for multi-terminal inventory reservations, billing workflows, and SignalR coordination.",
+      "stack": ["C#", ".NET 10", "ASP.NET Core Minimal APIs", "Entity Framework Core", "SignalR", "SQLite"],
+      "status": "professional-work",
       "completedItems": [
-        "Hub-and-client architecture over LAN",
-        "Centralized inventory synchronization endpoints",
-        "Consistency between connected systems"
+        "LAN hub-and-client architecture with Minimal APIs and SQLite",
+        "Atomic serial-number and batch inventory reservations",
+        "SignalR table reservation and Kitchen Order Ticket workflows",
+        "Billing, invoicing, delivery challan, and inventory movement logic",
+        "Background jobs with partial-failure handling for cloud sync"
       ],
       "plannedItems": [],
       "designDecisions": [
-        "Centralize inventory authority on the hub",
-        "Use Minimal APIs for a thin LAN sync surface",
-        "Keep consistency goals explicit between connected clients"
+        "Keep inventory authority on the LAN hub",
+        "Use atomic reservations to prevent concurrent overselling",
+        "Isolate failed cloud-sync records for retry without blocking valid transactions"
       ],
       "repoUrl": null,
-      "caseStudySlug": "aspnet-lan-inventory-sync"
+      "caseStudySlug": "aspnet-lan-inventory-sync",
+      "professionalLabel": "Professional work"
     },
     {
       "slug": "abacux-desktop-sync",
-      "title": "Abacux Desktop Synchronization Architecture",
-      "purpose": "Database-driven outbox + per-machine cursor design keeping Abacux web ERP and desktop apps consistent across modules.",
+      "title": "AbacuX Desktop Synchronization Architecture",
+      "purpose": "Database-driven outbox + per-machine cursor design keeping AbacuX web ERP and desktop apps consistent across modules.",
       "stack": ["PHP", "Laravel", "PostgreSQL", "SQL functions"],
       "status": "professional-work",
       "completedItems": [

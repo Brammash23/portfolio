@@ -13,13 +13,13 @@ export function CurrentlyBuilding() {
         Currently building
       </h2>
       <p className="section-lead">
-        Professional C#/.NET Core work—described qualitatively, without invented metrics.
+        Current AbacuX POS work in C#, ASP.NET Core, Entity Framework Core, SignalR, and SQLite.
       </p>
 
-      <TerminalCard title="dotnet · pos · inventory · lan-sync">
+      <TerminalCard title="dotnet · pos · lan-hub · signalr">
         <div className={styles.row}>
           <Badge tone="success">In production</Badge>
-          <Badge tone="accent">C# / .NET Core</Badge>
+          <Badge tone="accent">C# / .NET 10</Badge>
         </div>
         <h3 className={styles.title}>{item.title}</h3>
         <p className={styles.body}>{item.description}</p>

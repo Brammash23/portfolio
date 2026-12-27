@@ -1,66 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>https://brammash23.github.io/</loc>
   </url>
   <url>
-    <loc>/impact</loc>
+    <loc>https://brammash23.github.io/impact</loc>
   </url>
   <url>
-    <loc>/experience</loc>
+    <loc>https://brammash23.github.io/experience</loc>
   </url>
   <url>
-    <loc>/case-studies</loc>
+    <loc>https://brammash23.github.io/case-studies</loc>
   </url>
   <url>
-    <loc>/projects</loc>
+    <loc>https://brammash23.github.io/projects</loc>
   </url>
   <url>
-    <loc>/expertise</loc>
+    <loc>https://brammash23.github.io/expertise</loc>
   </url>
   <url>
-    <loc>/journal</loc>
+    <loc>https://brammash23.github.io/journal</loc>
   </url>
   <url>
-    <loc>/github</loc>
+    <loc>https://brammash23.github.io/github</loc>
   </url>
   <url>
-    <loc>/contact</loc>
+    <loc>https://brammash23.github.io/contact</loc>
   </url>
   <url>
-    <loc>/case-studies/laravel-api-performance</loc>
+    <loc>https://brammash23.github.io/case-studies/laravel-api-performance</loc>
   </url>
   <url>
-    <loc>/case-studies/crm-sync-optimization</loc>
+    <loc>https://brammash23.github.io/case-studies/crm-sync-optimization</loc>
   </url>
   <url>
-    <loc>/case-studies/large-scale-desktop-export</loc>
+    <loc>https://brammash23.github.io/case-studies/large-scale-desktop-export</loc>
   </url>
   <url>
-    <loc>/case-studies/outbox-cursor-sync</loc>
+    <loc>https://brammash23.github.io/case-studies/outbox-cursor-sync</loc>
   </url>
   <url>
-    <loc>/case-studies/request-fingerprinting-idempotency</loc>
+    <loc>https://brammash23.github.io/case-studies/request-fingerprinting-idempotency</loc>
   </url>
   <url>
-    <loc>/case-studies/inventory-concurrency-locking</loc>
+    <loc>https://brammash23.github.io/case-studies/inventory-concurrency-locking</loc>
   </url>
   <url>
-    <loc>/case-studies/aspnet-lan-inventory-sync</loc>
+    <loc>https://brammash23.github.io/case-studies/aspnet-lan-inventory-sync</loc>
   </url>
   <url>
-    <loc>/journal/n1-to-sql-joins</loc>
+    <loc>https://brammash23.github.io/journal/n1-to-sql-joins</loc>
   </url>
   <url>
-    <loc>/journal/outbox-per-machine-cursors</loc>
+    <loc>https://brammash23.github.io/journal/outbox-per-machine-cursors</loc>
   </url>
   <url>
-    <loc>/journal/idempotency-vs-sync-cursors</loc>
+    <loc>https://brammash23.github.io/journal/idempotency-vs-sync-cursors</loc>
   </url>
   <url>
-    <loc>/journal/row-level-locking-inventory</loc>
+    <loc>https://brammash23.github.io/journal/row-level-locking-inventory</loc>
   </url>
   <url>
-    <loc>/journal/laravel-to-aspnet-minimal-apis</loc>
+    <loc>https://brammash23.github.io/journal/laravel-to-aspnet-minimal-apis</loc>
   </url>
 </urlset>

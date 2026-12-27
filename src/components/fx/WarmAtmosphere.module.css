@@ -1,0 +1,137 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wash {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 48% 40% at 16% 12%, color-mix(in srgb, var(--terracotta) 34%, transparent), transparent 62%),
+    radial-gradient(ellipse 42% 36% at 86% 16%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 92%, color-mix(in srgb, var(--copper) 22%, transparent), transparent 64%);
+  animation: wash-drift 18s var(--ease-out) infinite alternate;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--gold) 55%, transparent) 0.7px, transparent 0.9px);
+  background-size: 7px 7px;
+  mix-blend-mode: overlay;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--amber) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--amber) 35%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at var(--fx-x) var(--fx-y), black, transparent 72%);
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+  animation: ring-drift 28s linear infinite;
+}
+
+.rings circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 70%, var(--terracotta));
+  stroke-width: 1.2;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(28px);
+  opacity: 0.45;
+  animation: orb-float 12s var(--ease-out) infinite alternate;
+}
+
+.orb[data-orb='a'] {
+  width: 18rem;
+  height: 18rem;
+  top: 8%;
+  left: 8%;
+  background: color-mix(in srgb, var(--terracotta) 70%, transparent);
+}
+
+.orb[data-orb='b'] {
+  width: 14rem;
+  height: 14rem;
+  top: 18%;
+  right: 10%;
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+  animation-delay: -4s;
+}
+
+.orb[data-orb='c'] {
+  width: 16rem;
+  height: 16rem;
+  bottom: 8%;
+  left: 42%;
+  background: color-mix(in srgb, var(--copper) 55%, transparent);
+  animation-delay: -7s;
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 22rem at var(--fx-x) var(--fx-y),
+    color-mix(in srgb, var(--gold) 18%, transparent),
+    transparent 62%
+  );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, color-mix(in srgb, #0d0806 55%, transparent));
+}
+
+@keyframes wash-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes ring-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes orb-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, -18px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash,
+  .rings,
+  .orb {
+    animation: none;
+  }
+}

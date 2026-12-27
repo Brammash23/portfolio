@@ -1,20 +1,19 @@
 {
   "scaleChips": [
-    "12 lakh records",
-    "~1,000-record optimized API",
-    "~10 client companies",
-    "~150 users",
-    "~800 KB compressed payload"
+    "1M+ ERP records",
+    "Party listing ~100 records",
+    "Multi-terminal POS",
+    "LAN hub synchronization"
   ],
   "items": [
     {
       "id": "erp-api",
       "slug": "erp-api-optimization",
-      "title": "ERP API optimization",
+      "title": "Party listing API",
       "before": {
         "value": 40,
         "unit": "s",
-        "display": "~40 s"
+        "display": "40 s"
       },
       "after": {
         "value": 1,
@@ -23,12 +22,29 @@
         "under": true
       },
       "caseStudySlug": "laravel-api-performance",
-      "scaleTags": ["~1,000 records"]
+      "scaleTags": ["~100 records"]
+    },
+    {
+      "id": "expense-billing",
+      "slug": "expense-billing-api",
+      "title": "Expense billing API",
+      "before": {
+        "value": 30,
+        "unit": "s",
+        "display": "30 s"
+      },
+      "after": {
+        "value": 800,
+        "unit": "ms",
+        "display": "800 ms"
+      },
+      "caseStudySlug": "laravel-api-performance",
+      "scaleTags": ["SQL joins", "LATERAL JOIN"]
     },
     {
       "id": "crm-sync",
       "slug": "crm-synchronization",
-      "title": "CRM synchronization",
+      "title": "Mobile CRM synchronization",
       "before": {
         "value": 5,
         "unit": "s",
@@ -38,58 +54,28 @@
       "after": {
         "value": 800,
         "unit": "ms",
-        "display": "~800 ms"
+        "display": "800 ms"
       },
       "caseStudySlug": "crm-sync-optimization",
-      "scaleTags": ["~10 client companies", "~150 users"]
-    },
-    {
-      "id": "app-init",
-      "slug": "app-initialization",
-      "title": "App initialization",
-      "before": {
-        "value": 3,
-        "unit": "s",
-        "display": "~3 s"
-      },
-      "after": {
-        "value": 700,
-        "unit": "ms",
-        "display": "~700 ms"
-      },
-      "caseStudySlug": "crm-sync-optimization"
+      "scaleTags": ["Batched S3 uploads", "Redis caching"]
     },
     {
       "id": "large-export",
       "slug": "large-data-export",
-      "title": "Large data export / sync",
+      "title": "Initial ERP synchronization",
       "before": {
-        "value": 6,
+        "value": 12,
         "unit": "min",
-        "display": "~6–10 min",
-        "range": { "min": 6, "max": 10 }
+        "display": "12+ min"
       },
       "after": {
-        "value": 7,
+        "value": 15,
         "unit": "s",
-        "display": "~7 s"
+        "display": "15 s"
       },
       "caseStudySlug": "large-scale-desktop-export",
-      "scaleTags": ["12 lakh records", "~800 KB compressed payload"],
-      "notes": "End-to-end measurement (processing through transfer), as reported by the author. Retain implementation evidence before treating as a verified external benchmark."
-    },
-    {
-      "id": "crm-init",
-      "slug": "crm-initialization",
-      "title": "CRM initialization",
-      "before": null,
-      "after": {
-        "value": 600,
-        "unit": "ms",
-        "display": "~600 ms"
-      },
-      "caseStudySlug": "crm-sync-optimization",
-      "notes": "After value only; no confirmed before measurement for this step."
+      "scaleTags": ["1M+ records", "PostgreSQL COPY", "GZIP CSV", "Amazon S3"],
+      "notes": "Self-reported initial synchronization time for 1M+ ERP records."
     }
   ]
 }

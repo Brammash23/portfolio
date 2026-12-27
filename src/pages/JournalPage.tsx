@@ -31,8 +31,8 @@ export function JournalPage() {
       <header>
         <h1 className="page-title">Engineering Journal</h1>
         <p className="page-lead">
-          Short technical notes on SQL performance, sync semantics, locking, and moving
-          fundamentals into C#/.NET Core—aligned with the case studies.
+          Short technical notes on SQL performance, sync semantics, locking, and C#/.NET POS
+          work—aligned with the case studies.
         </p>
       </header>
 

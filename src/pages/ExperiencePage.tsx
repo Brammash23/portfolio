@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { AchievementCard } from '@/components/experience/AchievementCard'
 import { AskMeAbout } from '@/components/experience/AskMeAbout'
 import { Badge } from '@/components/ui/Badge'
+import { Icon } from '@/components/ui/Icon'
 import { TerminalCard } from '@/components/ui/TerminalCard'
 import { experience, profile } from '@/lib/data'
 import { formatDateRange } from '@/lib/formatDate'
@@ -13,8 +14,8 @@ export function ExperiencePage() {
       <header className={styles.header}>
         <h1 className="page-title">Professional Experience</h1>
         <p className="page-lead">
-          One cohesive backend role spanning Abacux ERP (PHP/Laravel) and Abacux POS / LAN sync
-          (C#/.NET Core)—fundamentals carried across stacks, not a rewrite of history.
+          Backend Software Developer at Elroi Software Solutions, building AbacuX ERP and POS
+          services in C#/.NET, PHP/Laravel, and SQL.
         </p>
       </header>
 
@@ -29,7 +30,9 @@ export function ExperiencePage() {
                 </div>
                 <h2 className={styles.role}>{entry.title}</h2>
                 <p className={styles.company}>{entry.company}</p>
-                <p className={styles.location}>{entry.location}</p>
+                <p className={styles.location}>
+                  <Icon name="map" size={14} /> {entry.location}
+                </p>
               </div>
             </div>
 
@@ -46,24 +49,23 @@ export function ExperiencePage() {
               </div>
             ) : null}
 
-            <TerminalCard title="currently · csharp · net-core">
-              <div className={styles.buildingHead}>
-                <Badge tone="accent">Currently building</Badge>
-              </div>
-              <h3 className={styles.buildingTitle}>{profile.currentlyBuilding.title}</h3>
-              <p className={styles.buildingBody}>{profile.currentlyBuilding.description}</p>
-              <ul className={styles.stack}>
-                {profile.currentlyBuilding.stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-              <p className={styles.qualNote}>
-                Described qualitatively—no invented .NET performance metrics.
-              </p>
-              <Link to="/case-studies/aspnet-lan-inventory-sync" className={styles.inlineLink}>
-                LAN inventory sync case study →
-              </Link>
-            </TerminalCard>
+            {entry.isCurrent ? (
+              <TerminalCard title="pos · lan-hub · signalr">
+                <div className={styles.buildingHead}>
+                  <Badge tone="accent">Current production work</Badge>
+                </div>
+                <h3 className={styles.buildingTitle}>{profile.currentlyBuilding.title}</h3>
+                <p className={styles.buildingBody}>{profile.currentlyBuilding.description}</p>
+                <ul className={styles.stack}>
+                  {profile.currentlyBuilding.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+                <Link to="/case-studies/aspnet-lan-inventory-sync" className={styles.inlineLink}>
+                  LAN POS hub case study →
+                </Link>
+              </TerminalCard>
+            ) : null}
 
             <div className={styles.block}>
               <h3 className={styles.blockTitle}>Stack</h3>
@@ -74,27 +76,57 @@ export function ExperiencePage() {
               </ul>
             </div>
 
-            <div className={styles.block}>
-              <h3 className={styles.blockTitle}>Selected achievements</h3>
-              <p className={styles.blockLead}>
-                Compact Problem → Action → Result. Full architecture and trade-offs live in the
-                case studies.
-              </p>
-              <div className={styles.achievements}>
-                {entry.achievements.map((achievement, index) => (
-                  <AchievementCard
-                    key={achievement.id}
-                    achievement={achievement}
-                    index={index}
-                  />
-                ))}
+            {entry.achievements.length > 0 ? (
+              <div className={styles.block}>
+                <h3 className={styles.blockTitle}>Selected achievements</h3>
+                <p className={styles.blockLead}>
+                  Compact Problem → Action → Result. Full architecture and trade-offs live in the
+                  case studies.
+                </p>
+                <div className={styles.achievements}>
+                  {entry.achievements.map((achievement, index) => (
+                    <AchievementCard
+                      key={achievement.id}
+                      achievement={achievement}
+                      index={index}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
 
             {entry.notes ? <p className={styles.notes}>{entry.notes}</p> : null}
           </article>
         ))}
       </div>
+
+      <section className={styles.entry} aria-labelledby="education-heading">
+        <h2 id="education-heading" className={styles.role}>
+          <Icon name="graduation" size={22} /> Education
+        </h2>
+        <p className={styles.company}>{profile.education.school}</p>
+        <p className={styles.location}>
+          {profile.education.location} · {formatDateRange(profile.education.startDate, profile.education.endDate)}
+        </p>
+        <p className={styles.summary}>
+          {profile.education.program} · CGPA {profile.education.cgpa}
+        </p>
+      </section>
+
+      <section className={styles.entry} aria-labelledby="cert-heading">
+        <h2 id="cert-heading" className={styles.role}>
+          <Icon name="award" size={22} /> Certifications
+        </h2>
+        <ul className={styles.products}>
+          {profile.certifications.map((cert) => (
+            <li key={cert.url}>
+              <a href={cert.url} target="_blank" rel="noreferrer">
+                {cert.name} — {cert.issuer}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <AskMeAbout />
     </div>

@@ -11,7 +11,7 @@ const STEPS = [
 export function ExportPipelineDiagram() {
   return (
     <div className={styles.diagram}>
-      <p className={styles.title}>Large export pipeline (~12 lakh records)</p>
+      <p className={styles.title}>Initial sync pipeline (1M+ ERP records)</p>
       <ol className={styles.flow} aria-label="Export pipeline steps">
         {STEPS.map((step, index) => (
           <li key={step} className={styles.flowItem}>
@@ -57,12 +57,10 @@ export function ExportPipelineDiagram() {
         ))}
       </svg>
       <ol className={styles.fallback}>
-        <li>Stream/query source rows for ~1.2 million records.</li>
-        <li>Generate CSV, compress with gzip (~800 KB payload reported).</li>
-        <li>Transfer via Amazon S3; desktop client pulls the artifact.</li>
+        <li>Scheduled background jobs export 1M+ ERP records with PostgreSQL COPY.</li>
+        <li>Write batched GZIP CSV snapshots to Amazon S3 for direct desktop import.</li>
         <li>
-          Published timing is <strong>end-to-end</strong> (processing through transfer), ~6–10 min →
-          ~7 s, self-reported—not a split processing-vs-transfer benchmark.
+          Initial synchronization reduced from 12+ minutes to 15 seconds (self-reported).
         </li>
       </ol>
       <p className={styles.caption}>

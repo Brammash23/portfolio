@@ -1,9 +1,9 @@
 {
   "name": "Brammash Muthuramalingam",
-  "title": "Junior Backend Developer",
-  "headlineSkills": "PHP · Laravel · C# · .NET Core · PostgreSQL · API Performance · Data Synchronization",
+  "title": "Backend Software Developer",
+  "headlineSkills": "C# · .NET 10 · ASP.NET Core · PHP · Laravel · SQL · PostgreSQL · Entity Framework Core",
   "location": {
-    "city": "TODO",
+    "city": "Madurai",
     "country": "India"
   },
   "openTo": {
@@ -11,26 +11,42 @@
     "label": "Open to opportunities",
     "targets": ["Remote", "Hybrid", "Relocation"]
   },
-  "summary": "Backend developer building ERP, sync, and SQL-driven systems—now shipping POS and inventory features in C#/.NET Core.",
-  "summaryLong": "Junior Backend Software Developer with production experience in ERP systems, REST APIs, accounting and inventory workflows, CRM functionality, desktop–web synchronization, and database-driven architectures. SQL-first approach to performance, concurrency control, idempotency, and data consistency. Started in PHP/Laravel on Abacux ERP and POS; currently building POS billing, invoicing, delivery-challan, and inventory features in C#/.NET Core, including LAN-based inventory sync via ASP.NET Core Minimal APIs.",
-  "strongestArea": "Backend engineering and database optimization",
+  "summary": "Backend Software Developer with about 2 years of production experience on ERP and POS systems in C#/.NET and PHP/Laravel, with SQL at the center of API design, sync, and query performance.",
+  "summaryLong": "Backend Software Developer with approximately 2 years of production experience building Enterprise Resource Planning (ERP) and Point of Sale (POS) systems using C#, .NET 10, ASP.NET Core, Entity Framework Core, and SQL, alongside production backend experience in PHP, Laravel, and PostgreSQL. Focused on RESTful API design, concurrency control, transactional data synchronization, and SQL query optimization, with a track record of resolving real-world latency and data-integrity bottlenecks.",
+  "strongestArea": "ERP and POS backend engineering across C#/.NET, PHP/Laravel, and SQL",
   "currentlyBuilding": {
-    "title": "C# / .NET Core — POS, inventory, and LAN sync",
-    "description": "Building POS billing and business logic, invoice management, delivery challans, and inventory features in C#/.NET Core, plus hub-and-client inventory synchronization over local LAN through ASP.NET Core Minimal APIs.",
-    "stack": ["C#", ".NET Core", "ASP.NET Core Minimal APIs", "Entity Framework Core"]
+    "title": "AbacuX POS and LAN hub — C#, ASP.NET Core, SignalR",
+    "description": "Building multi-terminal POS workflows: billing, invoicing, delivery challans, inventory movement, LAN hub APIs, atomic inventory reservations, and SignalR table / kitchen coordination.",
+    "stack": ["C#", ".NET 10", "ASP.NET Core Minimal APIs", "Entity Framework Core", "SignalR", "SQLite"]
   },
   "links": {
     "github": "https://github.com/Brammash23",
     "email": "brammashm2004@gmail.com",
     "linkedin": "https://linkedin.com/in/brammash-m/",
-    "resumePdf": "TODO"
+    "phone": "+91 9361693807",
+    "resumePdf": "/resume.pdf"
   },
   "seo": {
-    "defaultTitle": "Brammash Muthuramalingam — Junior Backend Developer",
-    "defaultDescription": "Junior Backend Developer specializing in PHP/Laravel, C#/.NET Core, PostgreSQL, API performance, and data synchronization.",
-    "siteUrl": "TODO",
+    "defaultTitle": "Brammash Muthuramalingam — Backend Software Developer",
+    "defaultDescription": "Backend Software Developer with production ERP and POS experience in C#/.NET, PHP/Laravel, and SQL.",
+    "siteUrl": "https://brammash23.github.io",
     "ogImage": "/og-image.png"
   },
-  "selfReportedFootnote": "Project-specific, self-reported results measured on Abacux production/staging data, as reported by the author—not independent benchmarks.",
-  "codeDisclaimer": "Illustrative, simplified code. Employer-specific code is not published."
+  "selfReportedFootnote": "Project-specific, self-reported results measured on AbacuX production data, as reported by the author—not independent benchmarks.",
+  "codeDisclaimer": "Illustrative, simplified code. Employer-specific code is not published.",
+  "education": {
+    "school": "Sethu Institute of Technology",
+    "location": "Virudhunagar",
+    "program": "B.E. Electronics and Communication Engineering",
+    "startDate": "2021-10",
+    "endDate": "2025-03",
+    "cgpa": "7.9 / 10"
+  },
+  "certifications": [
+    {
+      "name": "SQL (Intermediate) Certificate",
+      "issuer": "HackerRank",
+      "url": "https://www.hackerrank.com/certificates/4bd7045c8ce0"
+    }
+  ]
 }

@@ -3,13 +3,14 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--border-subtle);
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: 1.4;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 
 .neutral {
@@ -21,7 +22,6 @@
   color: var(--accent);
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border-subtle));
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--magenta) 35%, transparent);
 }
 
 .success {

@@ -12,8 +12,8 @@ export function ProjectsPage() {
       <header>
         <h1 className="page-title">Featured Projects</h1>
         <p className="page-lead">
-          Personal tooling and professional systems work. Completed and planned items stay
-          strictly separate—nothing planned is described as shipped.
+          Production AbacuX POS and ERP work, plus the PostgreSQL Query Analyzer. Personal and
+          professional items stay clearly labeled.
         </p>
       </header>
 

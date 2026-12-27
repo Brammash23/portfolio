@@ -74,10 +74,9 @@ for (const route of routes) {
   console.log(`prerendered ${route}`)
 }
 
-// Ensure SPA fallback copy remains for unknown routes on hosts that support rewrites.
-if (!existsSync(join(distDir, '404.html'))) {
-  writeFileSync(join(distDir, '404.html'), readFileSync(indexHtml, 'utf8'), 'utf8')
-}
+// GitHub Pages serves 404.html for unknown paths. Keep a SPA shell so client
+// routes such as /resume still boot React Router after a hard refresh.
+writeFileSync(join(distDir, '404.html'), readFileSync(indexHtml, 'utf8'), 'utf8')
 
 await browser.close()
 server.close()

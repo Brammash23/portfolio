@@ -61,6 +61,7 @@ export function personJsonLd() {
     name: profile.name,
     jobTitle: profile.title,
     email: isTodo(profile.links.email) ? undefined : profile.links.email,
+    telephone: profile.links.phone,
     url: getSiteOrigin() ?? undefined,
     sameAs,
     address: {

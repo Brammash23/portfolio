@@ -5,17 +5,17 @@
       "title": "Laravel API performance: N+1 to JOINs",
       "priority": 1,
       "featured": false,
-      "role": "Junior Backend Software Developer",
-      "scope": "Abacux ERP party listing API (~1,000 records)",
+      "role": "Software Developer",
+      "scope": "AbacuX ERP party listing API (approximately 100 records)",
       "stack": ["PHP", "Laravel", "PostgreSQL", "SQL"],
-      "headlineResult": "~40 s → under 1 s (>97% faster, self-reported)",
-      "teaser": "Removed N+1 queries and PHP-side loops; pushed joins and concatenation into SQL.",
-      "relatedAchievementIds": ["erp-api"],
+      "headlineResult": "40 s → under 1 s (self-reported)",
+      "teaser": "Removed N+1 queries and application-level loops; pushed joins, LATERAL JOIN, and aggregation into SQL.",
+      "relatedAchievementIds": ["erp-api", "expense-billing"],
       "sections": {
-        "problem": "The party listing endpoint returned ~1,000 records in roughly 40 seconds, blocking everyday ERP workflows.",
+        "problem": "The party listing endpoint (approximately 100 records) took about 40 seconds, blocking everyday ERP workflows.",
         "businessContext": "Party master data is central to accounting, inventory, and CRM screens. Slow listing APIs stall sales and accounting users across client companies.",
         "previousImplementation": "Eloquent-driven loading with additional PHP loops for related fields and string concatenation after fetch—classic N+1 and app-side processing.",
-        "investigation": "Inspected query logs and timing; identified repeated related queries and post-fetch loops. TODO: note exact tooling used (e.g. Debugbar, EXPLAIN) if different.",
+        "investigation": "Inspected query logs and timing; identified repeated related queries and post-fetch loops.",
         "architectureNotes": "Prefer set-based SQL: JOINs for related data, database-side concatenation, and a single round-trip shaped for the response.",
         "decisions": [
           {
@@ -28,7 +28,7 @@
         ],
         "databaseConsiderations": "Illustrative pattern only—no real table names:\n\nSELECT p.id, p.name, string_agg(t.label, ', ') AS tags\nFROM parties p\nLEFT JOIN party_tags pt ON pt.party_id = p.id\nLEFT JOIN tags t ON t.id = pt.tag_id\nGROUP BY p.id, p.name;",
         "outcome": {
-          "text": "Party listing dropped from ~40 s to under 1 s on Abacux production/staging data, as reported by the author.",
+          "text": "Party listing dropped from 40 seconds to under 1 second. Expense billing API latency dropped from 30 seconds to 800 milliseconds, and an additional listing API from 12 seconds to 700 milliseconds (self-reported).",
           "selfReported": true
         },
         "tradeoffsFailureModes": "Heavier SQL can be harder to evolve; response shape is coupled to query structure. Watch for missing indexes after JOIN changes.",
@@ -42,31 +42,31 @@
       "title": "CRM and mobile data sync optimization",
       "priority": 2,
       "featured": false,
-      "role": "Junior Backend Software Developer",
-      "scope": "Phonebook, call-log, and CRM sync for ~10 client companies / ~150 users",
-      "stack": ["PHP", "Laravel", "PostgreSQL", "MySQL", "Redis"],
-      "headlineResult": "Sync ~5–10 s → ~800 ms; app init ~3 s → ~700 ms (self-reported)",
-      "teaser": "Batch lookups, query restructuring, N+1 elimination, and caching for mobile CRM sync.",
-      "relatedAchievementIds": ["crm-sync", "app-init", "crm-init"],
+      "role": "Software Developer",
+      "scope": "Mobile CRM synchronization API, batched SQLite call-log uploads, and Redis read caching",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "SQLite", "Redis", "AWS S3"],
+      "headlineResult": "5–10 s → 800 ms (self-reported)",
+      "teaser": "Batched uploads to Amazon S3 and Redis caching for mobile CRM synchronization.",
+      "relatedAchievementIds": ["crm-sync"],
       "sections": {
-        "problem": "Mobile CRM sync and app initialization were too slow for field users across ~10 client companies.",
-        "businessContext": "Sales and support teams rely on phonebook, call-log, and CRM data on mobile. Multi-second syncs break adoption.",
-        "previousImplementation": "Per-row lookups and chatty queries during sync and initialization paths.",
-        "investigation": "Profiled sync endpoints and initialization queries; found N+1 patterns and repeated lookups. TODO: expand with exact profiling steps if needed.",
-        "architectureNotes": "Batch related lookups, restructure queries, eliminate N+1 access, and apply request-level caching where safe.",
+        "problem": "Mobile CRM synchronization API responses took 5–10 seconds, which was too slow for field workflows.",
+        "businessContext": "Sales and support teams rely on call-log and CRM data on mobile. Multi-second syncs break adoption.",
+        "previousImplementation": "Call-log uploads and repeated database reads were handled without batching or API-level caching.",
+        "investigation": "Timed the mobile CRM synchronization API and inspected upload and repeated-read paths.",
+        "architectureNotes": "Batch SQLite call-log uploads to Amazon S3, and apply API-level Redis caching for repeated database reads.",
         "decisions": [
           {
-            "decision": "Batch database lookups and cache stable request-scoped data.",
-            "alternativesRejected": ["Unconditional full-dataset refresh on every open"]
+            "decision": "Batch uploads to Amazon S3 and cache repeated reads in Redis.",
+            "alternativesRejected": ["Per-record S3 uploads and uncached repeated database reads"]
           }
         ],
-        "databaseConsiderations": "Prefer IN-list / JOIN batch fetches over per-id queries. Index foreign keys used by sync filters.",
+        "databaseConsiderations": "Keep Redis keys scoped to the tenant and request context. Prefer batched reads over repeated lookups.",
         "outcome": {
-          "text": "Sync execution ~5–10 s → ~800 ms; application initialization ~3 s → ~700 ms; CRM initialization ~600 ms after optimization (self-reported). No confirmed before value for CRM initialization alone.",
+          "text": "Mobile CRM synchronization API response time reduced from 5–10 seconds to 800 milliseconds (self-reported).",
           "selfReported": true
         },
         "tradeoffsFailureModes": "Caching must respect tenant/user boundaries. Over-batching can create large IN lists—monitor plan quality.",
-        "lessonsLearned": "Mobile sync wins often come from fewer round-trips, not cleverer serialization alone."
+        "lessonsLearned": "Mobile sync wins often come from batched uploads and cached reads, not extra round-trips."
       },
       "diagram": "crm",
       "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."
@@ -76,27 +76,27 @@
       "title": "Large-scale desktop export and S3 sync",
       "priority": 3,
       "featured": false,
-      "role": "Junior Backend Software Developer",
-      "scope": "~12 lakh (1.2 million) records for Abacux desktop export/sync",
-      "stack": ["PHP", "Laravel", "PostgreSQL", "CSV", "gzip", "AWS S3"],
-      "headlineResult": "End-to-end ~6–10 min → ~7 s; ~800 KB compressed payload (self-reported)",
-      "teaser": "CSV + gzip + S3 pipeline for million-row desktop sync payloads.",
+      "role": "Software Developer",
+      "scope": "1M+ ERP records for AbacuX initial desktop synchronization",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "COPY", "GZIP CSV", "AWS S3"],
+      "headlineResult": "12+ min → 15 s for 1M+ records (self-reported)",
+      "teaser": "PostgreSQL COPY into batched GZIP CSV snapshots on Amazon S3 for one-time desktop import.",
       "relatedAchievementIds": ["large-export"],
       "sections": {
-        "problem": "Exporting ~12 lakh records for desktop sync took minutes, blocking practical synchronization.",
+        "problem": "JSON-based REST API exports for 1M+ ERP records took 12+ minutes, bottlenecked by API-side preparation, memory use, and transfer latency.",
         "businessContext": "Desktop POS/ERP clients need bulk data efficiently. Slow exports stall onboarding and recovery.",
         "previousImplementation": "Heavier per-row processing and uncompressed or poorly streamed transfer paths.",
-        "investigation": "Measured end-to-end duration and inspected export generation cost. TODO: split processing vs transfer timings if separate instrumentation is added later.",
-        "architectureNotes": "Generate CSV, compress with gzip, transfer via Amazon S3; target a small compressed payload (~800 KB reported).",
+        "investigation": "Measured end-to-end duration and inspected export generation cost.",
+        "architectureNotes": "Scheduled background jobs use PostgreSQL COPY into batched GZIP CSV files stored in Amazon S3 so the latest snapshot is ready for direct desktop import.",
         "decisions": [
           {
-            "decision": "Use CSV + gzip + S3 rather than chatty row-by-row API pulls for bulk bootstrap.",
-            "alternativesRejected": ["Uncompressed full JSON dumps over the API"]
+            "decision": "Use scheduled PostgreSQL COPY into batched GZIP CSV snapshots on Amazon S3 rather than JSON REST exports.",
+            "alternativesRejected": ["JSON-based REST API exports prepared in the application process"]
           }
         ],
-        "databaseConsiderations": "Stream query results where possible; avoid loading the full working set into PHP memory.",
+        "databaseConsiderations": "PostgreSQL COPY writes batched snapshots without loading the full 1M+ working set into application memory.",
         "outcome": {
-          "text": "End-to-end path (processing through transfer) improved from ~6–10 minutes to ~7 seconds with an ~800 KB compressed payload, as reported by the author.",
+          "text": "Initial synchronization for 1M+ ERP records reduced from 12+ minutes to 15 seconds (self-reported).",
           "selfReported": true,
           "exportVsTransferNote": "The published figure is end-to-end (not processing-only). Separate processing vs transfer timings are not published as distinct verified splits."
         },
@@ -108,18 +108,18 @@
     },
     {
       "slug": "outbox-cursor-sync",
-      "title": "Outbox + per-machine cursor synchronization",
+      "title": "Transactional outbox and per-device acknowledgement sync",
       "priority": 4,
       "featured": true,
-      "role": "Junior Backend Software Developer",
-      "scope": "Abacux web ERP ↔ desktop consistency across modules",
+      "role": "Software Developer",
+      "scope": "AbacuX web ERP ↔ desktop consistency across modules",
       "stack": ["PHP", "Laravel", "PostgreSQL", "SQL functions"],
-      "headlineResult": "Incremental, ack-driven, at-least-once sync with per-machine cursors and initial snapshots",
-      "teaser": "SQL change log + outbox positions + per-machine cursors; cursor advances only on acknowledgement.",
+      "headlineResult": "Transactional outbox with per-device acknowledgements and failure isolation",
+      "teaser": "Shared outbox, per-device acknowledgement checkpoints, and retry isolation so one failed record does not block valid ones.",
       "relatedAchievementIds": [],
       "sections": {
         "problem": "Web ERP and desktop apps drifted when sync pulled too much data or lost progress across modules and machines.",
-        "businessContext": "Accounting, inventory, and related modules must stay consistent between Abacux web and desktop clients without full-dataset retransfers.",
+        "businessContext": "Accounting, inventory, and related modules must stay consistent between AbacuX web and desktop clients without full-dataset retransfers.",
         "previousImplementation": "Broader refreshes and weaker progress tracking made retries expensive and recovery unclear.",
         "investigation": "Mapped failure modes: crashes before ack, lost acks, and new-machine onboarding. Designed around monotonic log positions and explicit acknowledgement.",
         "architectureNotes": "Flow: Web ERP → SQL functions → module change log → desktop pull → desktop processing → acknowledgement → machine cursor update. Delivery is at-least-once; cursor advances only on ack. Client applies changes idempotently. New machines receive an initial snapshot (created by a background job on authentication) and start their own cursor.",
@@ -149,7 +149,7 @@
       "title": "Request fingerprinting and idempotency",
       "priority": 5,
       "featured": false,
-      "role": "Junior Backend Software Developer",
+      "role": "Software Developer",
       "scope": "Duplicate prevention for retried identical logical requests (client and server)",
       "stack": ["PHP", "Laravel", "PostgreSQL"],
       "headlineResult": "Fingerprint + hash-key duplicate detection so identical logical retries are not processed twice",
@@ -183,8 +183,8 @@
       "title": "Inventory concurrency and row-level locking",
       "priority": 6,
       "featured": false,
-      "role": "Junior Backend Software Developer",
-      "scope": "Concurrent inventory and accounting updates in Abacux (Laravel)",
+      "role": "Software Developer",
+      "scope": "Concurrent inventory and accounting updates in AbacuX (Laravel)",
       "stack": ["PHP", "Laravel", "PostgreSQL", "transactions", "row locks"],
       "headlineResult": "Transactions + product/row-level locks to prevent race conditions on concurrent updates",
       "teaser": "What locking protects—and what it does not—in inventory mutations.",
@@ -214,21 +214,21 @@
     },
     {
       "slug": "aspnet-lan-inventory-sync",
-      "title": "ASP.NET Core LAN inventory synchronization",
+      "title": "AbacuX POS and LAN hub",
       "priority": 7,
       "featured": false,
-      "role": "Junior Backend Software Developer",
-      "scope": "Hub-and-client inventory sync over local LAN",
-      "stack": ["C#", ".NET Core", "ASP.NET Core Minimal APIs", "Entity Framework Core"],
-      "headlineResult": "Professional implementation of hub-and-client inventory consistency over LAN (qualitative—no invented metrics)",
-      "teaser": "Centralized inventory hub with Minimal APIs keeping connected clients consistent on the local network.",
+      "role": "Software Developer",
+      "scope": "Multi-terminal POS hub over LAN with atomic inventory reservations and SignalR coordination",
+      "stack": ["C#", ".NET 10", "ASP.NET Core Minimal APIs", "Entity Framework Core", "SignalR", "SQLite"],
+      "headlineResult": "LAN POS hub with atomic inventory reservations and SignalR terminal coordination",
+      "teaser": "Centralized LAN hub validating serial-number and batch-tracked inventory, with real-time table and kitchen workflows.",
       "relatedAchievementIds": [],
       "sections": {
-        "problem": "Multiple systems on a local network needed a consistent inventory view without a heavy cloud round-trip for every mutation.",
-        "businessContext": "POS and related clients on LAN require centralized inventory authority and reliable local synchronization.",
-        "previousImplementation": "TODO: prior approach details if a distinct legacy path existed.",
-        "investigation": "Designed hub-and-client topology with ASP.NET Core Minimal APIs and EF Core data access.",
-        "architectureNotes": "Hub exposes Minimal API endpoints; clients sync inventory over LAN; hub remains the consistency authority. Do not attribute Laravel outbox/lock/fingerprint designs to this system unless separately implemented here.",
+        "problem": "Multiple POS terminals needed consistent serial-number and batch-tracked inventory, plus real-time table and kitchen coordination.",
+        "businessContext": "AbacuX POS runs across desktop and web clients on a local network and needs a hub that can reserve inventory atomically.",
+        "previousImplementation": "Terminals needed a centralized LAN authority rather than independent local inventory writes.",
+        "investigation": "Designed a hub-and-client topology with ASP.NET Core Minimal APIs, dependency injection, SQLite, and SignalR.",
+        "architectureNotes": "The LAN hub validates serial-number and batch-tracked inventory with atomic reservations. SignalR coordinates table reservation and Kitchen Order Ticket updates across desktop and web applications.",
         "decisions": [
           {
             "decision": "Centralize inventory on a LAN hub with a thin Minimal API surface.",
@@ -237,11 +237,11 @@
         ],
         "databaseConsiderations": "EF Core-mapped inventory entities; keep sync contracts explicit. Proprietary schemas omitted.",
         "outcome": {
-          "text": "Hub-and-client LAN inventory synchronization implemented professionally in C#/.NET Core. No quantitative before/after metrics are claimed.",
+          "text": "LAN POS hub implemented with atomic inventory reservations and SignalR coordination. No quantitative before/after metrics are claimed.",
           "selfReported": true
         },
         "tradeoffsFailureModes": "LAN partitions and hub downtime need clear client behavior. Avoid overstating delivery guarantees without measured evidence.",
-        "lessonsLearned": "Engineering fundamentals (consistency, clear authority, thin sync APIs) transfer from Laravel work into .NET Core without erasing either stack."
+        "lessonsLearned": "Clear inventory authority, atomic reservations, and thin LAN APIs keep multi-terminal POS writes consistent."
       },
       "diagram": "lan-hub",
       "disclaimer": "Illustrative, simplified code. Employer-specific code is not published."

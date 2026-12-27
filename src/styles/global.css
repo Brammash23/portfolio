@@ -38,8 +38,9 @@ body {
   line-height: var(--leading-normal);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--gwen-pink) 18%, transparent), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 30%, color-mix(in srgb, var(--gwen-lavender) 14%, transparent), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 12% -8%, color-mix(in srgb, var(--terracotta) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 18%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 70% 100%, color-mix(in srgb, var(--copper) 14%, transparent), transparent 55%),
     var(--bg-base);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -67,7 +68,7 @@ a {
 }
 
 a:hover {
-  color: #7af5ff;
+  color: var(--amber);
 }
 
 :focus-visible {
@@ -89,8 +90,8 @@ h1,
 .page-title,
 .section-title {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 p {
@@ -137,11 +138,11 @@ pre {
   z-index: 1000;
   padding: var(--space-2) var(--space-4);
   background: var(--bg-elevated);
-  border: 2px solid var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   text-decoration: none;
-  box-shadow: var(--shadow-panel-cyan);
+  box-shadow: var(--shadow-panel);
   transform: translateY(-200%);
 }
 
@@ -161,7 +162,7 @@ pre {
 .section-title {
   font-size: var(--text-2xl);
   margin-bottom: var(--space-2);
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .section-lead {
@@ -171,7 +172,6 @@ pre {
   line-height: var(--leading-snug);
 }
 
-/* Content surfaces stay opaque so FX never washes out hiring copy */
 .section .card,
 .page .card,
 [class*='TerminalCard'],
@@ -192,65 +192,22 @@ pre {
 
 .page-lead {
   color: var(--text-secondary);
-  max-width: 40rem;
+  max-width: 42rem;
   margin-bottom: var(--space-6);
 }
 
-/* Comic panel utility */
 .sv-panel {
-  border: 2px solid var(--border-ink);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   box-shadow: var(--shadow-panel);
 }
 
 .sv-kicker {
-  font-family: var(--font-comic);
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
   color: var(--accent);
   text-transform: uppercase;
-}
-
-@keyframes sv-glitch {
-  0%,
-  100% {
-    text-shadow: none;
-    transform: translate(0);
-  }
-  20% {
-    text-shadow:
-      2px 0 var(--magenta),
-      -2px 0 var(--accent);
-    transform: translate(-1px, 0.5px);
-  }
-  40% {
-    text-shadow:
-      -2px 0 var(--magenta),
-      2px 0 var(--accent);
-    transform: translate(1px, -0.5px);
-  }
-  60% {
-    text-shadow: 1px 0 var(--yellow);
-    transform: translate(0);
-  }
-}
-
-@keyframes sv-halftone-drift {
-  from {
-    background-position: 0 0, var(--sv-x) var(--sv-y);
-  }
-  to {
-    background-position: 24px 18px, var(--sv-x) var(--sv-y);
-  }
-}
-
-@keyframes sv-burst-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
+  font-weight: 600;
 }

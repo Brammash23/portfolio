@@ -56,7 +56,7 @@ export function ImpactPage() {
         <Badge tone="accent">Self-reported · project-specific</Badge>
         <h1 className="page-title">Engineering Impact</h1>
         <p className="page-lead">
-          Before/after results from Abacux ERP and desktop sync work. Improvements are computed
+          Before/after results from AbacuX ERP and POS work. Improvements are computed
           from JSON timings—not hand-typed percentages.
         </p>
       </header>

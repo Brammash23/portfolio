@@ -4,77 +4,101 @@
       "id": "elroi",
       "order": 1,
       "isCurrent": true,
-      "title": "Junior Backend Software Developer",
+      "title": "Software Developer",
       "company": "Elroi Software Solutions",
       "startDate": "2025-04",
       "endDate": null,
-      "location": "India",
+      "location": "Madurai, India",
       "stack": [
+        "C#",
+        ".NET 10",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "SignalR",
         "PHP",
         "Laravel",
-        "C#",
-        ".NET Core",
-        "ASP.NET Core Minimal APIs",
-        "Entity Framework Core",
         "PostgreSQL",
-        "MySQL",
+        "SQL Server",
+        "SQLite",
         "Redis",
-        "AWS S3",
         "REST APIs"
       ],
-      "products": ["Abacux ERP (Web)", "Abacux POS (Desktop)"],
-      "summary": "Joined as a Junior PHP Developer and grew into broader backend ownership across Abacux ERP and Abacux POS: APIs, SQL performance, business logic, desktop–web synchronization, concurrency control, and idempotent request handling. Currently implementing POS, invoicing, delivery-challan, and inventory features in C#/.NET Core, including LAN inventory sync via Minimal APIs.",
+      "products": ["AbacuX ERP", "AbacuX POS"],
+      "summary": "Design and maintain backend services and desktop POS components for AbacuX, an enterprise ERP and POS platform spanning accounting, inventory, journals, CRM, and HRM. Build C# / ASP.NET Core Minimal API services, Entity Framework Core workflows, SignalR synchronization, and .NET background jobs, and engineer PHP/Laravel REST APIs and PostgreSQL workflows for cloud-to-desktop sync, transactional consistency, and query performance.",
       "achievements": [
         {
           "id": "a-erp-api",
-          "headline": "Party listing API: ~40s → under 1s",
-          "problem": "Party listing (~1,000 records) took ~40 seconds under production-like load.",
-          "action": "Found N+1 queries and PHP-side loops; replaced app-side processing with SQL JOINs and DB-side concatenation.",
-          "result": "Response time dropped to under 1 second (self-reported on Abacux data).",
+          "headline": "Party listing API: 40s → under 1s",
+          "problem": "Party listing latency (approximately 100 records) was about 40 seconds.",
+          "action": "Eliminated N+1 queries and application-level aggregation loops using SQL joins, LATERAL JOIN, and database-side aggregation.",
+          "result": "Latency reduced from 40 seconds to under 1 second (self-reported).",
+          "caseStudySlug": "laravel-api-performance"
+        },
+        {
+          "id": "a-expense",
+          "headline": "Expense billing API: 30s → 800ms",
+          "problem": "Expense billing API latency was about 30 seconds.",
+          "action": "Moved set-based work into SQL joins and database-side aggregation.",
+          "result": "Latency reduced from 30 seconds to 800 milliseconds (self-reported).",
           "caseStudySlug": "laravel-api-performance"
         },
         {
           "id": "a-crm-sync",
-          "headline": "CRM / mobile sync: ~5–10s → ~800ms",
-          "problem": "Phonebook, call-log, and CRM sync for ~10 client companies / ~150 users was slow to execute and initialize.",
-          "action": "Batch lookups, query restructuring, N+1 elimination, and caching.",
-          "result": "Sync execution ~5–10s → ~800ms; app initialization ~3s → ~700ms; CRM initialization ~600ms after (self-reported).",
+          "headline": "Mobile CRM sync: ~5–10s → 800ms",
+          "problem": "Mobile CRM synchronization API responses were slow for field workflows.",
+          "action": "Batched SQLite call-log uploads to Amazon S3 and applied API-level Redis caching for repeated reads.",
+          "result": "Response time reduced from 5–10 seconds to 800 milliseconds (self-reported).",
           "caseStudySlug": "crm-sync-optimization"
         },
         {
           "id": "a-export",
-          "headline": "12-lakh-record export: ~6–10 min → ~7s",
-          "problem": "Desktop export of ~12 lakh (1.2 million) records was too slow for practical sync.",
-          "action": "CSV generation, gzip compression, Amazon S3 transfer; ~800 KB compressed payload.",
-          "result": "End-to-end path ~6–10 min → ~7s (self-reported; processing through transfer).",
+          "headline": "Initial sync for 1M+ records: 12+ min → 15s",
+          "problem": "JSON-based REST API exports for large ERP datasets were bottlenecked by API-side preparation, memory use, and transfer latency.",
+          "action": "Replaced those exports with scheduled background-job exports using PostgreSQL COPY into batched GZIP CSV files stored in Amazon S3.",
+          "result": "Initial synchronization for 1M+ ERP records reduced from 12+ minutes to 15 seconds (self-reported).",
           "caseStudySlug": "large-scale-desktop-export"
         },
         {
           "id": "a-outbox",
-          "headline": "Outbox + per-machine cursor sync",
-          "problem": "Web ERP and desktop apps needed consistent, incremental sync across modules without full dataset pulls.",
-          "action": "SQL functions for module-aware change logging; outbox/change log IDs as monotonic positions; per-machine cursors; ack-driven advancement; initial snapshot on machine auth.",
-          "result": "Incremental multi-module sync with machine-specific progress, less transfer, and clearer retry/recovery (at-least-once with idempotent apply).",
+          "headline": "Transactional outbox and per-device acknowledgements",
+          "problem": "Cloud-to-desktop synchronization needed durable change tracking and retry without blocking valid records.",
+          "action": "Designed PostgreSQL SQL functions around a shared Transactional Outbox with per-device acknowledgement checkpoints and failure acknowledgements.",
+          "result": "Cloud holds synchronization state until each desktop confirms receipt; failed records are isolated for retry.",
           "caseStudySlug": "outbox-cursor-sync"
         },
         {
           "id": "a-idempotency",
-          "headline": "Request fingerprinting and idempotency",
-          "problem": "Retried identical logical requests could double-process critical operations.",
-          "action": "Server- and client-aware duplicate detection via request fingerprints and hash-key generation.",
-          "result": "Duplicate logical requests are detected and not processed twice; separate from sync-cursor progress tracking.",
+          "headline": "Idempotency and concurrency control",
+          "problem": "Duplicate retries and concurrent writes risked duplicate records and race conditions.",
+          "action": "Implemented request-level idempotency keyed by company ID, branch ID, and request hash, with PostgreSQL advisory and row-level locking.",
+          "result": "Duplicate retries return previously stored responses; locking eliminates race conditions and duplicate writes.",
           "caseStudySlug": "request-fingerprinting-idempotency"
         },
         {
-          "id": "a-concurrency",
-          "headline": "Inventory concurrency and transactions",
-          "problem": "Concurrent accounting/inventory updates risked race conditions and lost updates.",
-          "action": "DB transactions for critical paths; product-level and row-level locking in Laravel/PostgreSQL.",
-          "result": "Race-condition protection for concurrent inventory and accounting updates (Laravel-era techniques).",
-          "caseStudySlug": "inventory-concurrency-locking"
+          "id": "a-lan-hub",
+          "headline": "LAN POS hub with atomic inventory reservations",
+          "problem": "Multiple POS terminals needed consistent serial-number and batch-tracked inventory without concurrent overselling.",
+          "action": "Designed a centralized LAN POS hub with ASP.NET Core Minimal APIs, dependency injection, and SQLite, plus SignalR for table reservation and kitchen order tickets.",
+          "result": "Atomic reservations and real-time terminal coordination across desktop and web applications.",
+          "caseStudySlug": "aspnet-lan-inventory-sync"
         }
       ],
-      "notes": "C#/.NET Core LAN inventory sync is current professional implementation work described qualitatively—no invented metrics. Laravel-era locking and fingerprinting are not attributed to the .NET system."
+      "notes": "C#/.NET POS and LAN hub work is described from production responsibilities. Quantitative timings above are self-reported from the resume."
+    },
+    {
+      "id": "elroi-intern",
+      "order": 2,
+      "isCurrent": false,
+      "title": "Software Developer Intern",
+      "company": "Elroi Software Solutions",
+      "startDate": "2025-01",
+      "endDate": "2025-03",
+      "location": "Madurai, India",
+      "stack": ["PHP", "Laravel", "PostgreSQL", "REST APIs"],
+      "products": ["AbacuX ERP"],
+      "summary": "Built and maintained backend API endpoints and PostgreSQL queries across core AbacuX ERP modules, assisting with bug resolution, schema workflows, and desktop-to-web integration. Transitioned into full-time Software Developer responsibilities in April 2025.",
+      "achievements": [],
+      "notes": "Internship preceded the full-time Software Developer role."
     }
   ]
 }

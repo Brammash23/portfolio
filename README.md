@@ -1,8 +1,8 @@
 # Brammash Muthuramalingam — Portfolio
 
-Junior Backend Developer portfolio built with **React + TypeScript + Vite + React Router**.
+Backend Software Developer portfolio built with **React + TypeScript + Vite + React Router**.
 
-Dark engineering-workspace UI. All profile, experience, case-study, project, and journal content is JSON-driven and Zod-validated.
+Warm hiring-focused UI. Profile, experience, case-study, project, and journal content is JSON-driven and Zod-validated from the current resume.
 
 ## Quick start
 
@@ -79,18 +79,14 @@ Set `profile.seo.siteUrl` before production so canonical URLs and absolute sitem
 - `prefers-reduced-motion` disables non-essential motion / count-ups
 - Diagrams include ordered-list fallbacks
 
-## Deploy (your choice)
+## Deploy (GitHub Pages)
 
-Static hosting is enough (GitHub Pages, Netlify, Cloudflare Pages, Vercel, etc.).
+The public hiring site is `https://brammash23.github.io`.
 
 1. `npm run build`
-2. Publish the `dist/` folder
-3. Ensure SPA fallback to `index.html` for unknown paths (a `_redirects` file is included for Netlify-style hosts)
-4. After you know the public URL, set `profile.seo.siteUrl` and rebuild
-
-## Still TODO in data
-
-See `TODO.md` (city, resume PDF, canonical site URL).
+2. Publish the `dist/` folder to the `Brammash23.github.io` repository
+3. GitHub Pages uses `404.html` as the SPA fallback for client routes
+4. Canonical URLs use `profile.seo.siteUrl`
 
 ## Phases delivered
 

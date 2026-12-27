@@ -19,8 +19,8 @@ export function CaseStudiesPage() {
       <header>
         <h1 className="page-title">Case Studies</h1>
         <p className="page-lead">
-          Architecture decisions, SQL-shaped performance work, sync semantics, and failure modes—
-          written for senior engineers and interviewers, not brochure copy.
+          Architecture decisions, SQL-shaped performance work, POS hub design, and sync semantics—
+          written for hiring managers and interviewers.
         </p>
       </header>
 

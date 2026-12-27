@@ -33,7 +33,7 @@ export const OUTBOX_STEPS: OutboxStep[] = [
     label: 'Web ERP',
     shortLabel: 'ERP',
     explanation:
-      'A business write lands in the Abacux web ERP (inventory, accounting, CRM, etc.). That mutation is the source of truth for downstream desktop sync.',
+      'A business write lands in the AbacuX web ERP (inventory, accounting, CRM, etc.). That mutation is the source of truth for downstream desktop sync.',
     snippet: {
       language: 'json',
       code: `{ "event": "inventory.adjusted", "module": "inventory" }`,
